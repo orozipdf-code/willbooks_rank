@@ -317,6 +317,7 @@ def save_csv(store, books):
 
 # 분야 키 → 화면 표시명 (프론트 탭 순서와 동일)
 CATEGORY_NAMES = {
+    "novel": "소설",
     "humanities": "인문",
     "essay": "에세이",
     "economy": "경제경영",
@@ -325,7 +326,9 @@ CATEGORY_NAMES = {
 }
 
 # 예스24: categoryNumber (orozi 확인 완료)
+#   소설은 국내도서 '소설/시/희곡' 대분류 001001046.
 YES24_CATS = {
+    "novel":      "001001046",
     "humanities": "001001019",
     "economy":    "001001025",
     "selfhelp":   "001001026",
@@ -335,8 +338,9 @@ YES24_CATS = {
 
 # 알라딘: CID
 #   인문/경제경영/자기계발은 확인됨.
-#   에세이·청소년 CID는 미확인 → 값이 채워지면 자동으로 수집에 포함됨.
+#   소설은 '소설/시/희곡' 대분류 CID=1 (인문 656·경제 170과 같은 대분류 레벨).
 ALADIN_CATS = {
+    "novel":      "1",
     "humanities": "656",
     "economy":    "170",
     "selfhelp":   "336",

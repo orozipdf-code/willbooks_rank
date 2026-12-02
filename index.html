@@ -817,7 +817,7 @@ function buildStoreTabs() {
   const stores = [['kyobo','교보'],['aladin','알라딘'],['yes24','예스24'],['total','👑 통합']];
   return `<div class="store-tabs">${stores.map(([k,n]) => `<div class="store-tab ${currentStore===k?'active':''}" data-store="${k}">${n}</div>`).join('')}</div>`;
 }
-const CATEGORIES = [['all','종합'],['humanities','인문'],['essay','에세이'],['economy','경제경영'],['selfhelp','자기계발'],['teen','청소년']];
+const CATEGORIES = [['all','종합'],['novel','소설'],['humanities','인문'],['essay','에세이'],['economy','경제경영'],['selfhelp','자기계발'],['teen','청소년']];
 function buildCatTabs() {
   // 교보·통합 탭에서는 분야 탭을 숨김 (종합 데이터만 존재)
   if (!CAT_STORES.includes(currentStore)) return '';
