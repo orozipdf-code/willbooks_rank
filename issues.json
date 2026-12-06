@@ -1,60 +1,199 @@
 {
-  "generated_at": "2026-12-05T02:48:24.740902+00:00",
+  "generated_at": "2026-12-06T02:09:45.750590+00:00",
   "publisher_filter": "윌북 계열",
   "source": "google (serpapi, qdr:d)",
-  "book_count": 1,
-  "searches_used": 1,
+  "book_count": 3,
+  "searches_used": 4,
   "books": [
     {
-      "title": "원소 원정대",
-      "author": "아게도리도리",
-      "publisher": "윌북주니어",
-      "brand": "윌북주니어",
+      "title": "이성과 감성",
+      "author": "제인 오스틴",
+      "publisher": "윌북",
+      "brand": "윌북",
       "items": [
         {
-          "title": "자연과학",
-          "link": "https://m.yes24.com/category/display/001001002",
-          "source": "예스24",
-          "published": "2시간 전",
-          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 아게도리도리 글그림/박재현 역/장홍제 감수 윌북 ..."
-        },
-        {
-          "title": "2026 eBook 연말 결산전 퀴즈 풀면 적립금 5백원 🎁 가장 ...",
-          "link": "https://www.instagram.com/p/DghBEevmsAt/",
-          "source": "Instagram · aladinbook",
-          "published": "",
-          "snippet": "<원소 원정대> <눈에 보이지 않는 전쟁과 돈의 역사> <우리가 가진 슬프고 아름다운 것들> 투표는 예스24 홈페이지에서 참여 가능합니다. 윌북의 책에 소중한 한 ..."
-        },
-        {
-          "title": "10대가 10대에게 - 국내도서 - 교보문고",
-          "link": "https://product.kyobobook.co.kr/detail/S000222085626",
+          "title": "이성과 감성 - 국내도서 - 교보문고",
+          "link": "https://product.kyobobook.co.kr/detail/S000221906387?rccode=MO_detail_keyword_223&pcMode=on",
           "source": "국내도서",
-          "published": "16시간 전",
-          "snippet": "원소 원정대. 국내도서. 원소 원정대. 아게도리도리. 박재현. 장홍제. 17,820원. 통합사회 법학. 국내도서. 통합사회 법학. 민성원. 김재현. 16,200원. 스티커."
+          "published": "23시간 전",
+          "snippet": "고전의 우아함에 현대적 감각을 입히다! 인기 디자인 스튜디오 제로퍼제로와의 협업으로 새롭게 태어난 제인 오스틴의 기념비적 데뷔작, 《이성과 감성》"
         },
         {
-          "title": "화투 비광의 그 남자, 이름 아시나요? 🐸 정답은 일본 서도의 ...",
-          "link": "https://www.instagram.com/reel7/reel/DghUOnruuvY/",
-          "source": "Instagram",
-          "published": "",
-          "snippet": "... 이 재밌고 쉽게 접하는 화학의 세계. 『원소 원정대』에서 외우는 것이 아니라 '입덕'하는 새로운 화학을 만나보세요. 참고 도서 : 원소 원정대 #원소원정대."
+          "title": "제인 오스틴, 『이성과 감성』",
+          "link": "https://brunch.co.kr/@e6eb716d8028450/36",
+          "source": "브런치",
+          "published": "11시간 전",
+          "snippet": "사랑은 이성과 감성의 밸런스 게임? | 이 글은 뉴스레터 Project Esa에서 발행된 레터예요. 뉴스레터 형식 그대로 읽으시려면 아래 링크에서 보실 수 있어요."
         },
         {
-          "title": "라즈베리파이 5로 만드는 피지컬 AI ROS2 자율주행 로봇",
-          "link": "https://www.yes24.com/product/goods/201359288",
-          "source": "예스24",
-          "published": "12시간 전",
-          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 평균 별점9.6 (93). 17,820원 (10% 할인)."
-        },
-        {
-          "title": "고학년 도서",
-          "link": "https://www.instagram.com/popular/%EA%B3%A0%ED%95%99%EB%85%84-%EB%8F%84%EC%84%9C/",
-          "source": "Instagram",
+          "title": "이성과 감성 영어 원서 읽기: 한국어 번역 제공 (C1)",
+          "link": "https://movareader.com/ko/books/sense-and-sensibility",
+          "source": "MovaReader",
           "published": "14시간 전",
-          "snippet": "[교보문고 청소년베스트셀러] 1위 원소 원정대 2위 아몬드 3위 시한부 4위 너는 원래 괜찮은 사람이야 5위 죽이고 싶은 아이 6위 공부가 너를 지켜줄 거야 7위 여름을 ..."
+          "snippet": "더 쉬운 시작은 A2 버전 이성과 감성이에요. 같은 이야기를 쉬운 영어로, 문장당 8단어로 읽을 수 있어요. B2. C1. 이 글. C1이라면 읽을 수 있어요. I~XII장은 어휘에 ..."
+        },
+        {
+          "title": "내 인생을 망친 제인 오스틴 [영화]",
+          "link": "https://www.artinsight.co.kr/news/view.php?no=83622",
+          "source": "아트인사이트",
+          "published": "23시간 전",
+          "snippet": "아가트는 자신이 가장 좋아하는 작품으로 『이성과 감성』을 꼽으며, 자신을 『설득』의 앤 엘리엇에 빗대기도 한다. 그녀는 자기 생각을 적극적으로 표현하는 데 ..."
+        },
+        {
+          "title": "윌북 (@willbooks_pub) • Instagram photos and videos",
+          "link": "https://www.instagram.com/willbooks_pub/",
+          "source": "Instagram · willbooks_pub",
+          "published": "",
+          "snippet": "... 윌북 편집자 & 마케터의 악플이 난무하는 ☠️ 《이성과 감성》 교환 독서! 성격이 극과 극인 자매 메리앤과 엘리너를 보며 정말 다양한 생각을 ..."
+        },
+        {
+          "title": "🐉 지식은 나눌 때 더 빛납니다. 요즘 광이와 함께 조금 특별한 ...",
+          "link": "https://www.facebook.com/photo.php?fbid=122276118098259324&set=gm.3342045649518579&type=3",
+          "source": "Facebook",
+          "published": "6시간 전",
+          "snippet": "균형: 이성과 감성, 서양과 동양의 조화 7. 성장: 어제보다 나은 오늘 만들기 저는 나이가 들수록 더 많이 배우고, 더 겸손해지고, 더 깊이 생각하는 사람이 되고 ..."
+        },
+        {
+          "title": "낭만과 익숙함 사이",
+          "link": "https://brunch.co.kr/@btqatq/184",
+          "source": "브런치",
+          "published": "18시간 전",
+          "snippet": "아가트는 『이성과 감성』을 가장 좋아하는 작품으로 꼽고, 자신을 『설득』의 앤 엘리엇에 빗댄다. 오랜 친구 펠릭스는 『맨스필드 파크』의 헨리 크로퍼드에 비유 ..."
+        },
+        {
+          "title": "엄 아니 이성과감성 소리소문도 없이 vod 나왓는디",
+          "link": "https://x.com/togawaaa/status/2129099222087774243",
+          "source": "X · togawaaa",
+          "published": "",
+          "snippet": "엄 아니 이성과감성 소리소문도 없이 vod 나왓는디. Image. View media · 6:23 AM · Dec 5, 2026·. 1,038. Views. 2. 2. 1. Only some accounts can reply."
         }
       ],
-      "item_count": 6,
+      "item_count": 8,
+      "time_range": "qdr:d"
+    },
+    {
+      "title": "오만과 편견",
+      "author": "제인 오스틴",
+      "publisher": "윌북",
+      "brand": "윌북",
+      "items": [
+        {
+          "title": "오만과 편견",
+          "link": "https://namu.wiki/w/%EC%98%A4%EB%A7%8C%EA%B3%BC%20%ED%8E%B8%EA%B2%AC",
+          "source": "나무위키",
+          "published": "6일 전",
+          "snippet": "재치 있는 필치와 탄탄한 스토리로 명작의 반열에 오른 소설로, 기본적인 스토리는 상류계급의 재수 없는 신사와 젠트리 집안의 진취적인 숙녀가 오만과 편견을 이겨내고 ..."
+        },
+        {
+          "title": "오만과 편견 - 국내도서 - 교보문고",
+          "link": "https://product.kyobobook.co.kr/detail/S000000620225",
+          "source": "국내도서",
+          "published": "1일 전",
+          "snippet": "오만과 편견 대표 이미지. 오만과 편견 부가 이미지1. 오만과 편견 부가 이미지 ... 오만과 편견. 세계문학전집 88. 제인 오스틴 저자(글). 전승희,윤지관 번역. 민음사 ..."
+        },
+        {
+          "title": "이번 주 넷플릭스 뭐 보지?",
+          "link": "http://topclass.chosun.com/news/articleView.html?idxno=37154",
+          "source": "톱클래스",
+          "published": "2일 전",
+          "snippet": "〈오만과 편견〉은 19세기 초 영국의 시골 마을을 배경으로, 인물들이 각각의 오만과 편견을 극복하며 진정한 사랑과 성장을 이루어 가는 이야기다. 19세기 영국, 베넷 ..."
+        },
+        {
+          "title": "오만과 편견(2026년 드라마)",
+          "link": "https://namu.wiki/w/%EC%98%A4%EB%A7%8C%EA%B3%BC%20%ED%8E%B8%EA%B2%AC(2026%EB%85%84%20%EB%93%9C%EB%9D%BC%EB%A7%88)",
+          "source": "나무위키",
+          "published": "3일 전",
+          "snippet": "제인 오스틴의 소설 《오만과 편견》을 원작으로 하여 제작된 넷플릭스 오리지널 드라마. 2. 공개 전 정보[편집]. 2025년 4월, 엠마 코린과 잭 로우든, 올리비아 콜먼 ..."
+        },
+        {
+          "title": "'오만과 편견' 리뷰: 엠마 코린과 잭 로든, 넷플릭스의 무난 ...",
+          "link": "https://www.reddit.com/r/television/comments/1ybsa62/pride_and_prejudice_review_emma_corrin_and_jack/?tl=ko",
+          "source": "Reddit · r/television",
+          "published": "",
+          "snippet": "완전 공감해, 오만과 편견은 새로 나올 필요가 전혀 없어. 2005년판이 완벽하거든. 넷플릭스판을 보면서 계속 2005년판 장면들이 떠올랐어. 딱 그 정도야."
+        },
+        {
+          "title": "제인 오스틴의 오만과 편견",
+          "link": "https://brunch.co.kr/@lana/35",
+          "source": "브런치",
+          "published": "1일 전",
+          "snippet": "제인 오스틴의 《오만과 편견》은 사랑과 결혼, 자존심과 편견을 섬세하고 재치 있게 그려낸 고전 소설입니다. ​. 이야기의 중심에는 총명하고 당찬 엘리자베스 베넷과 ..."
+        },
+        {
+          "title": "[중고] 오만과 편견 | 제인 오스틴",
+          "link": "https://www.aladin.co.kr/m/mproduct.aspx?ItemId=407364031&start=mproduct&srsltid=AY6E961lGWH_JL0PrmIosMh5Ewu2ZFVBjP35BSKmRySg86ZCfAXUp74j",
+          "source": "알라딘",
+          "published": "3일 전",
+          "snippet": "제인 오스틴의 대표작 <오만과 편견>이 보다 정확하고 말끔한 번역으로 재출간됐다. 역자인 윤지관과 전승희는 10여 년에 걸친 기간 동안 철저한 원문대조를 통해, 본래의 ..."
+        }
+      ],
+      "item_count": 7,
+      "time_range": "qdr:w"
+    },
+    {
+      "title": "팔란티어의 제왕",
+      "author": "맥스 채프킨, 박세연",
+      "publisher": "윌북",
+      "brand": "윌북",
+      "items": [
+        {
+          "title": "페이팔·팔란티어를 세운 자산 20조 투자자 피터 틸의 소름 ...",
+          "link": "https://www.threads.com/@beyond.cho/post/DgjkYdlkW-h/%ED%8E%98%EC%9D%B4%ED%8C%94%ED%8C%94%EB%9E%80%ED%8B%B0%EC%96%B4%EB%A5%BC-%EC%84%B8%EC%9A%B4-%EC%9E%90%EC%82%B0-20%EC%A1%B0-%ED%88%AC%EC%9E%90%EC%9E%90%ED%94%BC%ED%84%B0-%ED%8B%B8%EC%9D%98-%EC%86%8C%EB%A6%84%EB%81%BC%EC%B9%98%EB%8A%94-%ED%96%89%EB%8F%99%EA%B0%95%EB%A0%B9-top-301-%EA%B2%BD%EC%9F%81%EC%9D%80-%ED%8C%A8%EB%B0%B0%EC%9E%90%EB%93%A4%EC%9D%B4%EB%82%98-%ED%95%98%EB%8A%94-%EC%A7%93%EC%9D%B4%EB%8B%A4%EB%82%A8%EA%B3%BC-%EC%8B%B8%EC%9A%B0%EC%A7%80-%EB%A7%90%EA%B3%A0-%EB%84%88%EB%A7%8C%EC%9D%98-%EB%8F%85%EC%A0%90/",
+          "source": "Threads · beyond.cho",
+          "published": "",
+          "snippet": "실리콘밸리 기업가 대다수가 트럼프를 비판하던 2016년 대선 당시, 피터 틸은 125만달러를 후원했습니다. 신간 『팔란티어의 제왕』은 그의 삶을 따라 기술과 정치 권력의 ..."
+        },
+        {
+          "title": "슈퍼리치의 시선 - 국내도서 - 교보문고",
+          "link": "https://product.kyobobook.co.kr/detail/S000221774024?rccode=MO_detail_with_203&pcMode=on",
+          "source": "국내도서",
+          "published": "23시간 전",
+          "snippet": "팔란티어의 제왕. 국내도서. 팔란티어의 제왕. 맥스 채프킨. 박세연. 29,700원. 돈 ... 팔란티어의 제왕. 그림자 사건. 인피니티 머신. 역사 이야기꾼들: 인물편. 경성을 ..."
+        },
+        {
+          "title": "벌레가 된 아침, 그는 지각부터 걱정했다 | 카프카 《변신》",
+          "link": "https://www.youtube.com/watch?v=TQFU7Cckx8o",
+          "source": "YouTube",
+          "published": "",
+          "snippet": "1.9M views · 13:44. Go to channel 인생클리어 | 듣는 책 해설 · 팔란티어는 어떻게 미국 정부의 눈이 됐나 | 팔란티어의 제왕. 인생클리어 | 듣는 책 해설. New. 330 ..."
+        },
+        {
+          "title": "사회 정치",
+          "link": "https://m.yes24.com/category/display/001001022",
+          "source": "예스24",
+          "published": "23시간 전",
+          "snippet": "팔란티어의 제왕. 맥스 채프킨 저/박세연 역 윌북(willbook). 10% 29,700원. 리뷰 총점 10.0 회원리뷰(2). 상품명 이동 · 화제의 신간."
+        },
+        {
+          "title": "윌북 (@willbooks_pub) • Instagram photos and videos",
+          "link": "https://www.instagram.com/willbooks_pub/",
+          "source": "Instagram · willbooks_pub",
+          "published": "",
+          "snippet": "... <팔란티어의 제왕>이 한국어로 번역 출간되었습니다. 귀한 책을 번역하고 출판해 주신 윌북 출판사에 진심으로 고마운 마음을 전합니다. 다들 의미 있고 즐거운 주말 ..."
+        },
+        {
+          "title": "AGI경제 - 교보문고",
+          "link": "https://product.kyobobook.co.kr/detail/S000222075427?pcMode=on",
+          "source": "국내도서",
+          "published": "23시간 전",
+          "snippet": "팔란티어의 제왕. 그림자 사건. 경성을 웃긴 남자 신불출. 인피니티 머신. 역사 이야기꾼들: 인물편. 아이콘. 기본정보. 상품정보 테이블로 ISBN, 발행(출시)일자, 쪽수/ ..."
+        },
+        {
+          "title": "돈의심리학 - 11번가 추천",
+          "link": "https://search.11st.co.kr/MW/search?searchKeyword=%EB%8F%88%EC%9D%98%EC%8B%AC%EB%A6%AC%ED%95%99&tabId=MART",
+          "source": "11번가 모바일",
+          "published": "23시간 전",
+          "snippet": "(인기도서) (맥스 채프킨) 팔란티어의 제왕 + (모건. 상품명: (인기도서) (맥스 채프킨) 팔란티어의 제왕 + (모건 하우절) 돈의 심리학 (50만 부 기념 뉴 에디션) (전2권)."
+        },
+        {
+          "title": "한국 도시 2027 - 국내도서 - 교보문고",
+          "link": "https://product.kyobobook.co.kr/detail/S000221876865?rccode=PC_detail_with_203&pcMode=on",
+          "source": "국내도서",
+          "published": "16시간 전",
+          "snippet": "팔란티어의 제왕. 국내도서. 팔란티어의 제왕. 맥스 채프킨. 박세연. 29,700원. 알고리즘. 국내도서. 알고리즘. 존 맥닐. 조용빈. 18,900원. 부자의 영수증."
+        }
+      ],
+      "item_count": 8,
       "time_range": "qdr:d"
     }
   ]
