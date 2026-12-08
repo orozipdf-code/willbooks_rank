@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-08T23:11:15.764927+00:00",
+  "generated_at": "2026-12-08T23:24:34.964330+00:00",
   "publisher_filter": "윌북 계열",
   "source": "google (serpapi, qdr:d)",
-  "book_count": 2,
-  "searches_used": 2,
+  "book_count": 1,
+  "searches_used": 1,
   "books": [
     {
       "title": "겨울 속으로",
@@ -69,44 +69,6 @@
         }
       ],
       "item_count": 8,
-      "time_range": "qdr:d"
-    },
-    {
-      "title": "팔란티어의 제왕",
-      "author": "맥스 채프킨",
-      "publisher": "윌북",
-      "brand": "윌북",
-      "items": [
-        {
-          "title": "사회 정치",
-          "link": "https://m.yes24.com/category/display/001001022",
-          "source": "예스24",
-          "published": "10시간 전",
-          "snippet": "팔란티어의 제왕. 맥스 채프킨 저/박세연 역 윌북(willbook). 10% 29,700원. 리뷰 총점 10.0 회원리뷰(2). 상품명 이동. 8. 소유냐 존재냐."
-        },
-        {
-          "title": "dy1.mag",
-          "link": "https://www.instagram.com/dy1.mag/",
-          "source": "Instagram · dy1.mag",
-          "published": "",
-          "snippet": "... <팔란티어의 제왕>이 한국어로 번역 출간되었습니다. 귀한 책을 번역하고 출판해 주신 윌북 출판사에 진심으로 고마운 마음을 전합니다. 다들 의미 있고 즐거운 주말 ..."
-        },
-        {
-          "title": "40·50대 AI 교실",
-          "link": "https://www.ybln.net/ai?k=news&l=all&s=pop&v=S402tNrNeg4",
-          "source": "YBLN · AI Explained",
-          "published": "23시간 전",
-          "snippet": "... 팔란티어의 제왕안될공학 - IT 테크 신기술 12/01 02:15 (7일 전) · 조회 4.5만 ▷ YBLN에서 시청 92▷2년 전엔 손잡았던 애플과 오픈AI... 영업비밀로 맞소송 근황 ..."
-        },
-        {
-          "title": "빅테크로 살아남기 - 교보문고",
-          "link": "https://product.kyobobook.co.kr/detail/S000221698242?rccode=PC_detail_with_203&pcMode=on",
-          "source": "국내도서",
-          "published": "19시간 전",
-          "snippet": "팔란티어의 제왕. 국내도서. 팔란티어의 제왕. 맥스 채프킨. 박세연. 29,700원. 이제부터는 오를 곳만 오른다. 국내도서. 이제부터는 오를 곳만 오른다. 김학렬(빠숑)."
-        }
-      ],
-      "item_count": 4,
       "time_range": "qdr:d"
     }
   ]
