@@ -1,4 +1,4 @@
-import csv, json, time, argparse, re
+import csv, json, os, time, argparse, re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -20,19 +20,47 @@ STORES = ["kyobo", "aladin", "yes24"]
 FIELDNAMES = ["수집시각", "순위", "제목", "저자", "출판사", "링크", "이미지URL", "이전순위", "순위변동"]
 
 
-def fetch_html(url):
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(user_agent=(
+# 브라우저는 수집 한 번에 한 번만 켜서 모든 페이지에 다시 쓴다.
+# (예전엔 페이지마다 켰다 껐다 해서, 수집 한 번에 20번 가까이 브라우저를 새로 띄웠다)
+_pw = _browser = _context = None
+
+
+def _get_context():
+    global _pw, _browser, _context
+    if _context is None:
+        _pw = sync_playwright().start()
+        launch_kwargs = {"headless": True}
+        # GitHub 실행 서버에 이미 깔린 크롬이 있으면 그걸 쓴다(워크플로가 PW_CHANNEL=chrome 지정).
+        channel = os.environ.get("PW_CHANNEL")
+        if channel:
+            launch_kwargs["channel"] = channel
+        _browser = _pw.chromium.launch(**launch_kwargs)
+        _context = _browser.new_context(user_agent=(
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
         ))
-        page = context.new_page()
+    return _context
+
+
+def close_browser():
+    global _pw, _browser, _context
+    try:
+        if _browser:
+            _browser.close()
+        if _pw:
+            _pw.stop()
+    finally:
+        _pw = _browser = _context = None
+
+
+def fetch_html(url):
+    page = _get_context().new_page()
+    try:
         page.goto(url, timeout=30000)
         page.wait_for_timeout(4000)
-        html = page.content()
-        browser.close()
-        return html
+        return page.content()
+    finally:
+        page.close()
 
 
 def parse_kyobo(html, now):
@@ -98,6 +126,25 @@ def scrape_kyobo(now):
     return books[:100]
 
 
+def aladin_ref_time(html, now):
+    """알라딘 '지금 베스트' 페이지에 적힌 '오전 11시 현재'를 읽어 순위의 실제 기준 시각을 돌려준다.
+
+    알라딘은 정시가 아니라 매시 11~30분 사이에 순위를 바꾼다. 수집 시각을 그대로 쓰면
+    11:05 수집분(실제로는 10시 순위)이 홈페이지에 '11:00 기준'으로 표시된다.
+    문구를 못 찾으면 수집 시각을 그대로 쓴다."""
+    text = BeautifulSoup(html, "html.parser").get_text(" ")
+    m = re.search(r"(오전|오후)\s*(\d{1,2})\s*시\s*현재", text)
+    if not m:
+        print("  알라딘 기준 시각 문구를 못 찾음 → 수집 시각 사용")
+        return now
+    hour = int(m.group(2)) % 12 + (12 if m.group(1) == "오후" else 0)
+    cur = datetime.strptime(now, "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+    ref = cur.replace(hour=hour, minute=0)
+    if ref > cur + timedelta(minutes=5):   # 자정 직후 '오후 11시 현재' → 전날
+        ref -= timedelta(days=1)
+    return ref.strftime("%Y-%m-%d %H:%M")
+
+
 def parse_aladin_html(html, now, offset=0):
     soup = BeautifulSoup(html, "html.parser")
     books = []
@@ -135,10 +182,14 @@ def parse_aladin_html(html, now, offset=0):
 
 def scrape_aladin(now):
     books = []
+    ref = now
     for page in [1, 2]:
         url = f"https://www.aladin.co.kr/shop/common/wbest.aspx?BestType=NowBest&BranchType=1&CID=0&page={page}&cnt=100&SortOrder=1"
         html = fetch_html(url)
-        page_books = parse_aladin_html(html, now, offset=len(books))
+        if page == 1:
+            ref = aladin_ref_time(html, now)
+            print(f"  알라딘 순위 기준 시각: {ref[11:]} (수집 {now[11:]})")
+        page_books = parse_aladin_html(html, ref, offset=len(books))
         books.extend(page_books)
         if len(books) >= 100:
             break
@@ -364,7 +415,7 @@ def scrape_aladin_category(cid, now):
     url = (f"https://www.aladin.co.kr/shop/common/wbest.aspx"
            f"?BestType=NowBest&BranchType=1&CID={cid}&page=1&cnt=50&SortOrder=1")
     html = fetch_html(url)
-    books = parse_aladin_html(html, now, offset=0)
+    books = parse_aladin_html(html, aladin_ref_time(html, now), offset=0)
     for i, b in enumerate(books):
         b["순위"] = str(i + 1)
     return books[:CATEGORY_TOP_N]
@@ -489,10 +540,16 @@ def main():
 
     if args.loop > 0:
         while True:
-            collect_once(is_scheduled=True)
+            try:
+                collect_once(is_scheduled=True)
+            finally:
+                close_browser()
             time.sleep(args.loop * 60)
     else:
-        collect_once(is_scheduled=is_scheduled)
+        try:
+            collect_once(is_scheduled=is_scheduled)
+        finally:
+            close_browser()
 
 
 if __name__ == "__main__":

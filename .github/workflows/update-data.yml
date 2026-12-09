@@ -36,7 +36,15 @@ jobs:
       - name: 패키지 설치
         run: |
           pip install playwright beautifulsoup4
-          playwright install --with-deps chromium
+          # 실행 서버에 크롬이 이미 깔려 있으면 그걸 쓴다.
+          # (매번 크롬과 관련 프로그램을 우분투 서버에서 내려받다가, 서버가 느린 날 10분 제한에 걸려 끊기곤 했다)
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "설치된 크롬 사용: $(google-chrome --version)"
+            echo "PW_CHANNEL=chrome" >> "$GITHUB_ENV"
+          else
+            echo "크롬이 없어 Playwright 크로미움 설치"
+            timeout 300 playwright install --with-deps chromium
+          fi
 
       - name: 수집 실행
         run: |
