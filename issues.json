@@ -1,74 +1,26 @@
 {
-  "generated_at": "2026-12-10T09:15:41.977422+00:00",
+  "generated_at": "2026-12-11T10:48:38.336846+00:00",
   "publisher_filter": "윌북 계열",
   "source": "google (serpapi, qdr:d)",
-  "book_count": 1,
-  "searches_used": 1,
+  "book_count": 2,
+  "searches_used": 4,
   "books": [
     {
       "title": "나뭇잎 프레디 이야기",
       "author": "레오 버스카글리아",
       "publisher": "윌북",
       "brand": "윌북",
-      "items": [
-        {
-          "title": "나뭇잎 프레디 이야기 + 전력을 다했을 때 보이는 것 세트",
-          "link": "https://m.hanabooksquare.co.kr/amp/product/detail.html?product_no=324118",
-          "source": "하나북스퀘어",
-          "published": "20시간 전",
-          "snippet": "[하나북 세트] 나뭇잎 프레디 이야기 + 전력을 다했을 때 보이는 것 세트. 30,420원 30,420원. 나뭇잎 프레디 이야기 + 전력을 다했을 때 보이는 것 세트 - 두 권 도서."
-        },
-        {
-          "title": "정선희, 5살 조카에게 설명 못한 죽음…“슬픔에 매몰됐다”",
-          "link": "https://sports.donga.com/ent/article/all/20261210/135174646/1",
-          "source": "스포츠동아",
-          "published": "8시간 전",
-          "snippet": "9일 정선희의 유튜브 채널 '집 나간 정선희'를 통해 공개된 '계절이 바뀔 때마다 꺼내 읽고 싶은 그림책 《나뭇잎 프레디 이야기》'라는 제목의 영상에서 정선희는 삶 ..."
-        },
-        {
-          "title": "✨모르는 아이의 생명을 구하는 데 우리는 얼마만큼의 희생을 ...",
-          "link": "https://www.instagram.com/p/Dguj1JDEti4/",
-          "source": "Instagram · scholar.maeng",
-          "published": "",
-          "snippet": "참고도서 : 『나뭇잎 프레디 이야기』 #나뭇잎프레디이야기 #레오버스카글리아 #엄유진 #삶의의미 #계절 #순환 #죽음 #실존주의 #펀자이씨툰 #나뭇잎 #낙엽 #겨울."
-        },
-        {
-          "title": "\"5살 조카에게 그 일 설명 못 해\"…'사별' 정선희, 고통 속 ...",
-          "link": "https://mhnse.com/news/articleView.html?idxno=1731845",
-          "source": "mhnse.com",
-          "published": "7시간 전",
-          "snippet": "정선희는 자신의 어린 시절 조카에게 죽음을 설명하기 어려웠던 경험을 이야기하며, 그림책 '나뭇잎 프레디 이야기'를 소개했다. 이 책은 생명의 의미와 슬픔을 이해 ..."
-        },
-        {
-          "title": "메리 올리버 기러기 여정",
-          "link": "https://www.youtube.com/watch?v=z1oAEE8Sk8U",
-          "source": "YouTube · COSMOS - ANTEVASIN",
-          "published": "",
-          "snippet": "Comments · 에크하르트 톨레의 《고요함의 지혜》 · Pancreatic Cancer: The Disease Even Doctors Fear! · 《나뭇잎 프레디 이야기》."
-        },
-        {
-          "title": "그늘 한 뼘 | 나뭇잎의 아름다운 일생 | 여백채움",
-          "link": "https://www.youtube.com/shorts/vZsXS23LP1Y",
-          "source": "YouTube · 여백채움",
-          "published": "",
-          "snippet": "... 나뭇잎 프레디 이야기』에서 영감을 받아 쓴 어쿠스틱 포크 발라드입니다. 먼저 떠난 친구를 기억하는 나뭇잎의 사계절을 담았습니다. 당신의 여백을 채워줄 음악이 ..."
-        },
-        {
-          "title": "달리기를 말할 때 내가 하고 싶은 이야기 | 무라카미 하루키",
-          "link": "https://www.yes24.com/product/goods/3239082",
-          "source": "예스24",
-          "published": "11시간 전",
-          "snippet": "나뭇잎 프레디 이야기. 레오 버스카글리아 저/엄유진 역. 15,120원 (10% 할인). 젊은 시인에게 보내는 편지. 라이너 마리아 릴케 저/강민경 역. 6,300원 (10% 할인). 불안."
-        },
-        {
-          "title": "리뷰 '본다는 것은 하나의 생명적 경향성이다.' 이렇게 접근 ...",
-          "link": "https://www.instagram.com/p/Dguh29TDleA/",
-          "source": "Instagram · textpress.kr",
-          "published": "",
-          "snippet": "... 나뭇잎 프레디 이야기 (레오 버스카글리아, 윌북) “어차피 낙엽이 될 거라면, 우린 왜 태어나 살아가는 거지?” 김하나 작가, 최은영 소설가, 최재천 생태학자의 찬사 ..."
-        }
-      ],
-      "item_count": 8,
+      "items": [],
+      "item_count": 0,
+      "time_range": "qdr:d"
+    },
+    {
+      "title": "겨울 속으로",
+      "author": "군나르 군나르손, 손화수",
+      "publisher": "윌북",
+      "brand": "윌북",
+      "items": [],
+      "item_count": 0,
       "time_range": "qdr:d"
     }
   ]
