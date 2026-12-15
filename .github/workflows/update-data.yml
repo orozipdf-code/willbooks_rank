@@ -60,9 +60,9 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          FILES="kyobo_bestseller.csv aladin_bestseller.csv yes24_bestseller.csv history.json categories.json"
+          FILES="kyobo_bestseller.csv aladin_bestseller.csv yes24_bestseller.csv history.json categories.json daily.json"
 
-          if git diff --quiet -- $FILES; then
+          if [ -z "$(git status --porcelain -- $FILES)" ]; then
             echo "변경 사항 없음 — 종료"
             exit 0
           fi
@@ -88,12 +88,12 @@ jobs:
             [ -f "/tmp/scraped/$f" ] && cp "/tmp/scraped/$f" "$f"
           done
 
-          if git diff --quiet -- $FILES; then
+          if [ -z "$(git status --porcelain -- $FILES)" ]; then
             echo "origin 과 동일 — 종료"
             exit 0
           fi
 
-          git add $FILES
+          for f in $FILES; do if [ -f "$f" ]; then git add "$f"; fi; done
           git commit -m "$MSG"
 
           # 푸시 — concurrency 가드 덕에 동시 실행은 없지만,
@@ -106,7 +106,7 @@ jobs:
             echo "push 시도 $i 실패, fetch 후 재시도..."
             git fetch origin master
             git reset --soft origin/master
-            git add $FILES
+            for f in $FILES; do if [ -f "$f" ]; then git add "$f"; fi; done
             git commit -m "$MSG"
             sleep 2
           done

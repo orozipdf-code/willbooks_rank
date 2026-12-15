@@ -29,6 +29,13 @@
     h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.03em; }
     .live-tag { font-size: 12px; color: var(--mut); text-align: right; line-height: 1.5; }
     .live-tag .dot { color: var(--kyobo); }
+    .brand-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    /* 실시간 / 일간 스위치 */
+    .mode-switch { display: inline-flex; background: var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+    .mode-switch button { border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--mut); padding: 6px 13px; border-radius: 999px; cursor: pointer; transition: all 0.15s; letter-spacing: -0.02em; }
+    .mode-switch button.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.10); }
+    .daily-note { font-size: 12px; color: var(--mut); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; line-height: 1.55; }
+    .daily-note b { color: var(--sub); font-weight: 600; }
 
     .main-tabs { display: flex; gap: 18px; }
     .mtab { padding: 8px 0 12px; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--mut); border-bottom: 2.5px solid transparent; }
@@ -222,9 +229,15 @@
     <div class="brand-row">
       <div>
         <div class="logo" id="logo">REALTIME BESTSELLER by ahu(orozi)</div>
-        <h1>실시간 베스트셀러</h1>
+        <h1 id="pageTitle">실시간 베스트셀러</h1>
       </div>
-      <div class="live-tag" id="liveTag"><span class="dot">●</span> LIVE</div>
+      <div class="brand-right">
+        <div class="mode-switch" role="group" aria-label="순위 기준">
+          <button type="button" id="modeBtnRealtime" class="active" onclick="setMode('realtime')">실시간</button>
+          <button type="button" id="modeBtnDaily" onclick="setMode('daily')">일간</button>
+        </div>
+        <div class="live-tag" id="liveTag"><span class="dot">●</span> LIVE</div>
+      </div>
     </div>
     <div class="main-tabs">
       <div class="mtab active" onclick="showMainTab('latest')">최신 차트</div>
@@ -278,6 +291,15 @@ const PUB_TINTS  = { "윌북": "#FCEAF1", "윌북주니어": "#FFF3E0", "윌북�
 let currentMainTab = 'latest';
 let currentStore = 'kyobo';
 let historyData = [];
+
+/* ===== 실시간 / 일간 모드 ===== */
+// 실시간: history.json (1시간 단위, 최근 30시간)
+// 일간: daily.json (서점별 전날 일간 베스트, 최근 31일)
+let mode = 'realtime';
+try { if (localStorage.getItem('wb_mode') === 'daily') mode = 'daily'; } catch (e) {}
+let dailyRaw = null;
+let dailyHistory = [];
+function H() { return mode === 'daily' ? dailyHistory : historyData; }
 let filterOn = false;
 let searchQuery = '';
 let currentView = 'list';
@@ -373,7 +395,7 @@ function showMainTab(tab) {
   });
   document.getElementById('latest-view').style.display = tab === 'latest' ? '' : 'none';
   document.getElementById('history-view').style.display = tab === 'history' ? '' : 'none';
-  if (tab === 'history' && historyData.length > 0) renderHistoryList(historyData);
+  if (tab === 'history' && H().length > 0) renderHistoryList(H());
 }
 
 function setStore(store) {
@@ -383,7 +405,7 @@ function setStore(store) {
   currentCat = 'all';   // 서점 전환 시 분야는 종합으로 초기화
   document.querySelectorAll('.store-tab').forEach(t => t.classList.toggle('active', t.dataset.store === store));
   if (currentMainTab === 'latest') loadLatest();
-  else renderHistoryList(historyData);
+  else renderHistoryList(H());
 }
 
 function isOurPublisher(publisher) { return OUR_PUBLISHERS.some(p => publisher && publisher.includes(p)); }
@@ -430,7 +452,7 @@ function toOnTheHour(timeStr) {
 function toShortTime(timeStr) {
   const clean = (timeStr || '').replace(/-/g, '.');
   const parts = clean.split(' ');
-  if (parts.length < 2) return clean;
+  if (parts.length < 2) return clean.split('.').slice(1).join('.') || clean;   // 일간: 12.15
   const md = parts[0].split('.').slice(1).join('.');
   const hour = parts[1].split(':')[0];
   return `${md} ${hour}시`;
@@ -584,10 +606,11 @@ function buildHighlights(books, isTotal) {
       <span class="hl-rank">${parseInt(b['순위'])||'-'}위</span>
       <div class="hl-info"><div class="hl-title" title="${esc(b['제목'])}">${cut(b['제목'],24)}</div><div class="hl-sub">${cut(`${b['저자']||''} · ${b['출판사']||''}`,28)}</div></div>
       <span class="hl-badge ${badgeCls}">${badgeText}</span></div>`;
-  const upRows = risers.length ? risers.map(x => rowHtml(x.book, `▲ ${x.delta}`, 'up')).join('') : '<div class="hl-empty">이번 시간엔 급상승 도서가 없어요</div>';
-  const newRows = newcomers.length ? newcomers.map(b => rowHtml(b, 'NEW', 'new')).join('') : '<div class="hl-empty">이번 시간엔 신규 진입 도서가 없어요</div>';
+  const when = mode === 'daily' ? '전날 대비' : '이번 시간엔';
+  const upRows = risers.length ? risers.map(x => rowHtml(x.book, `▲ ${x.delta}`, 'up')).join('') : `<div class="hl-empty">${when} 급상승 도서가 없어요</div>`;
+  const newRows = newcomers.length ? newcomers.map(b => rowHtml(b, 'NEW', 'new')).join('') : `<div class="hl-empty">${when} 신규 진입 도서가 없어요</div>`;
   return `<div class="highlight-section"><div class="hl-grid">
-    <div class="hl-box up"><div class="hl-box-title">🔥 지금 급상승 TOP 5</div>${upRows}</div>
+    <div class="hl-box up"><div class="hl-box-title">🔥 ${mode === 'daily' ? '전날 대비 급상승' : '지금 급상승'} TOP 5</div>${upRows}</div>
     <div class="hl-box new"><div class="hl-box-title">✨ 신규 진입</div>${newRows}</div>
   </div></div>`;
 }
@@ -595,7 +618,7 @@ function buildHighlights(books, isTotal) {
 /* ===== 추이 시계열 ===== */
 function getTrendSeries(title) {
   // 서점 탭과 무관하게 항상 세 서점 순위를 한 그래프에 함께 표시
-  const ordered = [...historyData];
+  const ordered = [...H()];
   const labels = [];
   const series = { kyobo: [], aladin: [], yes24: [] };
   ordered.forEach(entry => {
@@ -656,12 +679,19 @@ function setTrendView(view) {
 }
 
 /* ===== 최신 스냅샷에서 한 책의 세 서점 순위 조회 ===== */
+// 서점별로 가장 최근에 데이터가 있는 목록 (일간은 서점마다 마지막 날짜가 다를 수 있음)
+function latestListFor(store) {
+  const h = H();
+  for (let i = h.length - 1; i >= 0; i--) {
+    const l = h[i]['데이터']?.[store];
+    if (l && l.length) return l;
+  }
+  return null;
+}
 function getStoreRanks(title, publisher) {
-  const latest = historyData.length ? historyData[historyData.length - 1] : null;
   const out = {};
   ['kyobo','aladin','yes24'].forEach(s => {
-    if (!latest) { out[s] = null; return; }
-    const b = findByMergeKey(latest['데이터']?.[s], title, publisher);
+    const b = findByMergeKey(latestListFor(s), title, publisher);
     out[s] = b ? parseInt(b['순위']) : null;
   });
   return out;
@@ -669,10 +699,8 @@ function getStoreRanks(title, publisher) {
 
 /* ===== 모달: 세 서점 현재 순위 카드 ===== */
 function buildStoreRankGrid(title, publisher) {
-  const latest = historyData.length ? historyData[historyData.length - 1] : null;
   const getR = (s) => {
-    if (!latest) return null;
-    const b = findByMergeKey(latest['데이터']?.[s], title, publisher);
+    const b = findByMergeKey(latestListFor(s), title, publisher);
     return b ? parseInt(b['순위']) : null;
   };
   const cards = ['kyobo','aladin','yes24'].map(s => {
@@ -703,7 +731,7 @@ function openTrendModal(el) {
   buildStoreRankGrid(title, modalBookPublisher);
 
   let html = '';
-  const limits = [...historyData].reverse().slice(0, 12);
+  const limits = [...H()].reverse().slice(0, mode === 'daily' ? 31 : 12);
   limits.forEach((entry, idx) => {
     const time = toOnTheHour(entry['수집시각']);
     let rankText = '<span class="trend-rank none">차트 아웃</span>';
@@ -722,7 +750,8 @@ function openTrendModal(el) {
       const b = findByMergeKey(entry['데이터'][currentStore], title, modalBookPublisher);
       if (b) { const r = parseInt(b['순위']); rankText = `<span class="trend-rank">${r}위</span>`; if(r <= 10) isTop = true; }
     }
-    html += `<div class="trend-item ${isTop ? 'is-top' : ''}"><span class="trend-time">${idx === 0 ? '🕒 최신 (현재)' : time}</span>${rankText}</div>`;
+    const timeLabel = mode === 'daily' ? (idx === 0 ? `📆 ${time} (최신)` : time) : (idx === 0 ? '🕒 최신 (현재)' : time);
+    html += `<div class="trend-item ${isTop ? 'is-top' : ''}"><span class="trend-time">${timeLabel}</span>${rankText}</div>`;
   });
   if(limits.length === 0) html = '<div style="padding:20px; text-align:center; color:var(--mut);">과거 데이터가 아직 없습니다.</div>';
   document.getElementById('trendList').innerHTML = html;
@@ -797,6 +826,7 @@ function renderBooks(books, container) {
     ${buildSummary(books, isTotal)}
     ${buildStoreTabs()}
     ${catTabs}
+    ${dailyNoteHtml()}
     ${buildHighlights(books, isTotal)}
     <div class="toolbar">
       <span class="time-value">📅 ${toOnTheHour(time)} 기준</span>
@@ -819,8 +849,8 @@ function buildStoreTabs() {
 }
 const CATEGORIES = [['all','종합'],['novel','소설'],['humanities','인문'],['essay','에세이'],['economy','경제경영'],['selfhelp','자기계발'],['teen','청소년']];
 function buildCatTabs() {
-  // 교보·통합 탭에서는 분야 탭을 숨김 (종합 데이터만 존재)
-  if (!CAT_STORES.includes(currentStore)) return '';
+  // 교보·통합 탭, 일간 모드에서는 분야 탭을 숨김 (종합 데이터만 존재)
+  if (mode === 'daily' || !CAT_STORES.includes(currentStore)) return '';
   return `<div class="cat-tabs">${CATEGORIES.map(([k,n]) => {
     const has = catHasData(currentStore, k);
     const active = currentCat === k;
@@ -865,10 +895,10 @@ function renderHistoryList(history) {
 }
 
 function showHistoryDetail(index) {
-  filterOn = false; searchQuery = ''; const entry = historyData[index]; if (!entry) return;
+  filterOn = false; searchQuery = ''; const entry = H()[index]; if (!entry) return;
   const container = document.getElementById('history-view'); container.innerHTML = '';
   const btn = document.createElement('button'); btn.className = 'back-btn'; btn.innerHTML = '← 목록으로';
-  btn.onclick = () => renderHistoryList(historyData); container.appendChild(btn);
+  btn.onclick = () => renderHistoryList(H()); container.appendChild(btn);
   const inner = document.createElement('div'); container.appendChild(inner);
   if(currentStore === 'total') { const d = entry['데이터']; renderBooks(calculateTotal(d['kyobo'], d['aladin'], d['yes24']), inner); }
   else { renderBooks(entry['데이터'][currentStore] || [], inner); }
@@ -896,6 +926,21 @@ async function fetchWithRetry(url, retries = 3) {
 async function loadLatest() {
   const container = document.getElementById('latest-view');
   if (container.innerHTML.includes('loading')) container.innerHTML = '<div class="loading">불러오는 중...</div>';
+
+  // 📆 일간 모드 → daily.json 의 서점별 최신 날짜 목록
+  if (mode === 'daily') {
+    if (!dailyRaw) await loadDaily();
+    if (currentStore === 'total') {
+      const k = latestListFor('kyobo') || [], a = latestListFor('aladin') || [], y = latestListFor('yes24') || [];
+      if (k.length || a.length || y.length) { renderBooks(calculateTotal(k, a, y), container); return; }
+    } else {
+      const list = latestListFor(currentStore);
+      if (list && list.length) { renderBooks(list, container); return; }
+    }
+    container.innerHTML = `${buildStoreTabs()}${dailyNoteHtml()}<div class="error">아직 이 서점의 일간 데이터가 없어요. 매일 오전 9시 이후 첫 수집 때 전날 순위가 추가돼요.</div>`;
+    bindStoreTabs();
+    return;
+  }
 
   // 📚 분야 선택 상태 (종합이 아니고, 분야 지원 서점) → categories.json 데이터 렌더
   if (currentCat !== 'all' && CAT_STORES.includes(currentStore)) {
@@ -925,8 +970,67 @@ async function loadHistory() {
   catch { historyData = []; }
 }
 
+/* ===== 일간 데이터: daily.json → 실시간 기록과 같은 모양({수집시각, 데이터})으로 변환 ===== */
+function calcChangeJs(cur, prev) {
+  if (prev === undefined || prev === null || prev === '') return 'NEW';
+  const d = parseInt(prev) - parseInt(cur);
+  return d > 0 ? `↑${d}` : (d < 0 ? `↓${-d}` : '-');
+}
+function buildDailyHistory(raw) {
+  const d = (raw && raw.daily) || {};
+  const stores = ['kyobo', 'aladin', 'yes24'];
+  const dates = [...new Set(stores.flatMap(s => Object.keys(d[s] || {})))].sort();
+  const prev = {};
+  return dates.map(date => {
+    const data = {};
+    stores.forEach(s => {
+      const list = d[s] && d[s][date];
+      if (!list) { data[s] = []; return; }
+      const prevMap = prev[s] ? Object.fromEntries(prev[s].map(b => [b['제목'], b['순위']])) : null;
+      // 전날 목록이 없으면(첫날) 변동 표시를 비움
+      data[s] = list.map(b => ({ ...b, '수집시각': date, '순위변동': prevMap ? calcChangeJs(b['순위'], prevMap[b['제목']]) : '' }));
+      prev[s] = list;
+    });
+    return { '수집시각': date, '데이터': data };
+  });
+}
+async function loadDaily() {
+  try { const res = await fetchWithRetry(RAW + 'daily.json?t=' + Date.now()); dailyRaw = await res.json(); }
+  catch { dailyRaw = { daily: {} }; }
+  dailyHistory = buildDailyHistory(dailyRaw);
+}
+function dailyNoteHtml() {
+  if (mode !== 'daily') return '';
+  const d = (dailyRaw && dailyRaw.daily) || {};
+  const days = ['kyobo', 'aladin', 'yes24'].map(s => `${STORE_NAMES[s]} <b>${Object.keys(d[s] || {}).length}일</b>`).join(' · ');
+  return `<div class="daily-note">서점이 발표한 <b>전날 판매 기준</b> 일간 순위예요. 책을 누르면 최근 30일 추이를 볼 수 있어요.<br>모인 기간: ${days}</div>`;
+}
+function updateModeUI() {
+  const daily = mode === 'daily';
+  document.getElementById('modeBtnRealtime').classList.toggle('active', !daily);
+  document.getElementById('modeBtnDaily').classList.toggle('active', daily);
+  document.getElementById('modeBtnRealtime').setAttribute('aria-pressed', String(!daily));
+  document.getElementById('modeBtnDaily').setAttribute('aria-pressed', String(daily));
+  document.getElementById('pageTitle').textContent = daily ? '일간 베스트셀러' : '실시간 베스트셀러';
+  document.getElementById('logo').textContent = (daily ? 'DAILY' : 'REALTIME') + ' BESTSELLER by ahu(orozi)';
+  document.getElementById('liveTag').innerHTML = daily ? '📆 매일 오전 갱신' : '<span class="dot">●</span> LIVE';
+  document.title = daily ? '일간 베스트셀러' : '실시간 베스트셀러';
+}
+async function setMode(m) {
+  if (mode === m) return;
+  mode = m;
+  try { localStorage.setItem('wb_mode', m); } catch (e) {}
+  currentCat = 'all'; filterOn = false; searchQuery = '';
+  updateModeUI();
+  if (mode === 'daily' && !dailyRaw) await loadDaily();
+  if (currentMainTab === 'latest') loadLatest();
+  else renderHistoryList(H());
+}
+
 setStoreColor('kyobo');
-loadHistory().then(loadLatest);
+updateModeUI();
+// 일간 데이터는 일간 모드일 때만 불러온다 (실시간만 보는 사람은 받을 필요 없음)
+Promise.all([loadHistory(), mode === 'daily' ? loadDaily() : null]).then(loadLatest);
 loadIssues();
 loadCategories();
 </script>

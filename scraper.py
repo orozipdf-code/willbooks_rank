@@ -127,22 +127,52 @@ def scrape_kyobo(now):
 
 
 def aladin_ref_time(html, now):
-    """알라딘 '지금 베스트' 페이지에 적힌 '오전 11시 현재'를 읽어 순위의 실제 기준 시각을 돌려준다.
+    """알라딘 '지금 베스트' 페이지 상단의 '오후 5시 현재'를 읽어 시각으로 돌려준다.
 
-    알라딘은 정시가 아니라 매시 11~30분 사이에 순위를 바꾼다. 수집 시각을 그대로 쓰면
-    11:05 수집분(실제로는 10시 순위)이 홈페이지에 '11:00 기준'으로 표시된다.
-    문구를 못 찾으면 수집 시각을 그대로 쓴다."""
+    주의: 알라딘은 이 문구는 정시에 바로 바꾸지만 실제 순위 목록은 11~30분 뒤에 바꾼다.
+    그래서 이 값은 '목록이 실제로 바뀌었을 때'만 믿을 수 있다. 목록이 직전 수집과 같으면
+    keep_label_if_unchanged()가 예전 기준 시각으로 되돌린다.
+    알라딘은 정오를 '오전 12시'로 적기도 해서 오전/오후는 무시하고, 수집 시각 이전의
+    가장 가까운 그 시(時)로 맞춘다. 문구를 못 찾으면 수집 시각을 그대로 쓴다."""
     text = BeautifulSoup(html, "html.parser").get_text(" ")
-    m = re.search(r"(오전|오후)\s*(\d{1,2})\s*시\s*현재", text)
+    m = re.search(r"(?:오전|오후|낮|밤)?\s*(\d{1,2})\s*시\s*현재", text)
     if not m:
         print("  알라딘 기준 시각 문구를 못 찾음 → 수집 시각 사용")
         return now
-    hour = int(m.group(2)) % 12 + (12 if m.group(1) == "오후" else 0)
+    h12 = int(m.group(1)) % 12
     cur = datetime.strptime(now, "%Y-%m-%d %H:%M").replace(tzinfo=KST)
-    ref = cur.replace(hour=hour, minute=0)
-    if ref > cur + timedelta(minutes=5):   # 자정 직후 '오후 11시 현재' → 전날
-        ref -= timedelta(days=1)
-    return ref.strftime("%Y-%m-%d %H:%M")
+    limit = cur + timedelta(minutes=5)
+    cands = []
+    for day in (0, 1):
+        for hour in (h12, h12 + 12):
+            c = cur.replace(hour=hour, minute=0) - timedelta(days=day)
+            if c <= limit:
+                cands.append(c)
+    return max(cands).strftime("%Y-%m-%d %H:%M")
+
+
+def keep_label_if_unchanged(new_books, old_books, name):
+    """새로 받은 목록이 직전 수집과 순서까지 똑같으면 서점이 아직 갱신 전이라는 뜻이다.
+    이때는 기준 시각을 예전 값으로 유지해서, 지난 시간 순위에 새 시간이 붙지 않게 한다."""
+    if not new_books or not old_books:
+        return False
+    if [b["제목"] for b in new_books] != [b["제목"] for b in old_books]:
+        return False
+    old_label = old_books[0].get("수집시각", "")
+    if not old_label:
+        return False
+    for b in new_books:
+        b["수집시각"] = old_label
+    print(f"  {name}: 목록이 직전 수집과 같음(서점 갱신 전) → 기준 시각 {old_label[11:]} 유지")
+    return True
+
+
+def read_csv_rows(path):
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            return list(csv.DictReader(f))
+    except FileNotFoundError:
+        return []
 
 
 def parse_aladin_html(html, now, offset=0):
@@ -500,6 +530,151 @@ def save_history(all_books, now):
     print(f"  history.json 저장 (총 {len(history)}회)")
 
 
+# ─────────────────────────────────────────────────────────────
+# 📆 일간 베스트 (하루 한 번, 최근 31일 보관 → daily.json)
+#   - 교보: 온라인 일간 베스트 (페이지에 적힌 날짜 = 어제)
+#   - 알라딘: '어제 베스트' (날짜 지정 불가, 어제 목록만)
+#   - 예스24: 일별 베스트 (saleDts=YYYY-MM-DD 로 지난 날짜도 조회 가능)
+# 서점들이 밤사이 일간 목록을 갱신하므로 오전 9시 이후 첫 수집 때 어제 날짜를 받는다.
+# ─────────────────────────────────────────────────────────────
+DAILY_FILE = "daily.json"
+DAILY_KEEP_DAYS = 31
+DAILY_START_HOUR = 9
+DAILY_TOP_N = 100
+YES24_BACKFILL_PER_RUN = 6   # 예스24 지난 날짜를 한 번에 몇 일씩 채울지(실행 시간 제한 때문)
+
+
+def _slim(books):
+    """일간 파일 크기를 줄이려고 화면에 필요한 값만 남긴다."""
+    keep = ("순위", "제목", "저자", "출판사", "링크", "이미지URL")
+    return [{k: b.get(k, "") for k in keep} for b in books[:DAILY_TOP_N]]
+
+
+def scrape_kyobo_daily():
+    """교보 온라인 일간 베스트. (페이지에 적힌 날짜, 책 목록)을 돌려준다."""
+    books, seen, label = [], set(), None
+    for page in range(1, 6):
+        html = fetch_html(f"https://store.kyobobook.co.kr/bestseller/online/daily/domestic?page={page}")
+        if label is None:
+            m = re.search(r'font-bold">\s*(\d{4})\.(\d{2})\.(\d{2})\s*<', html)
+            label = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else None
+        for b in parse_kyobo(html, ""):
+            if b["제목"] not in seen:
+                seen.add(b["제목"]); books.append(b)
+        if len(books) >= DAILY_TOP_N:
+            break
+    for i, b in enumerate(books):
+        b["순위"] = str(i + 1)
+    return label, books
+
+
+def scrape_aladin_daily():
+    books = []
+    for page in (1, 2):
+        html = fetch_html("https://www.aladin.co.kr/shop/common/wbest.aspx"
+                          f"?BestType=DailyBest&BranchType=1&CID=0&page={page}&cnt=100&SortOrder=1")
+        books += parse_aladin_html(html, "", offset=len(books))
+    for i, b in enumerate(books):
+        b["순위"] = str(i + 1)
+    return books
+
+
+def scrape_yes24_daily(date_str):
+    """예스24 일별 베스트. 페이지가 실제로 그 날짜를 보여줄 때만 목록을 돌려준다."""
+    y, m, d = date_str.split("-")
+    books, seen = [], set()
+    for page in range(1, 3):
+        html = fetch_html("https://www.yes24.com/product/category/daybestseller"
+                          f"?categoryNumber=001&pageNumber={page}&pageSize=120&type=day&saleDts={date_str}")
+        if page == 1:
+            sel = {}
+            for key in ("scope_year", "scope_month", "scope_day"):
+                mm = re.search(rf'id="{key}".*?<option value="(\d+)" selected', html, re.S)
+                sel[key] = int(mm.group(1)) if mm else None
+            if (sel["scope_year"], sel["scope_month"], sel["scope_day"]) != (int(y), int(m), int(d)):
+                print(f"  예스24 {date_str}: 페이지 날짜가 다름 {sel} → 건너뜀")
+                return []
+        page_books = parse_yes24(html, "")
+        new = 0
+        for b in page_books:
+            if b["제목"] not in seen:
+                seen.add(b["제목"]); books.append(b); new += 1
+        if len(books) >= DAILY_TOP_N or new == 0:
+            break
+    for i, b in enumerate(books):
+        b["순위"] = str(i + 1)
+    return books
+
+
+def load_daily():
+    try:
+        with open(DAILY_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        data = {}
+    data.setdefault("daily", {})
+    for s in STORES:
+        data["daily"].setdefault(s, {})
+    return data
+
+
+def collect_daily(now, force=False):
+    """어제 날짜의 일간 베스트를 서점별로 한 번씩 받아 daily.json에 쌓는다."""
+    cur = datetime.strptime(now, "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+    if cur.hour < DAILY_START_HOUR and not force:
+        return
+    yesterday = (cur - timedelta(days=1)).strftime("%Y-%m-%d")
+    data = load_daily()
+    daily = data["daily"]
+    changed = False
+
+    if yesterday not in daily["kyobo"]:
+        try:
+            label, books = scrape_kyobo_daily()
+            if label == yesterday and books:
+                daily["kyobo"][yesterday] = _slim(books); changed = True
+                print(f"  교보 일간 {yesterday}: {len(books)}권")
+            else:
+                print(f"  교보 일간: 페이지 날짜 {label} (어제 {yesterday} 아님) → 다음 수집 때 다시")
+        except Exception as e:
+            print(f"  교보 일간 실패: {e}")
+
+    if yesterday not in daily["aladin"]:
+        try:
+            books = scrape_aladin_daily()
+            if books:
+                daily["aladin"][yesterday] = _slim(books); changed = True
+                print(f"  알라딘 일간 {yesterday}: {len(books)}권")
+        except Exception as e:
+            print(f"  알라딘 일간 실패: {e}")
+
+    # 예스24: 어제부터 거꾸로, 비어 있는 날짜를 한 번에 몇 일씩 채운다
+    missing = [(cur - timedelta(days=k)).strftime("%Y-%m-%d") for k in range(1, DAILY_KEEP_DAYS)]
+    missing = [d for d in missing if d not in daily["yes24"]][:YES24_BACKFILL_PER_RUN]
+    for d in missing:
+        try:
+            books = scrape_yes24_daily(d)
+            if books:
+                daily["yes24"][d] = _slim(books); changed = True
+                print(f"  예스24 일간 {d}: {len(books)}권")
+        except Exception as e:
+            print(f"  예스24 일간 {d} 실패: {e}")
+
+    cutoff = (cur - timedelta(days=DAILY_KEEP_DAYS)).strftime("%Y-%m-%d")
+    for s in STORES:
+        for d in [d for d in daily[s] if d < cutoff]:
+            del daily[s][d]; changed = True
+        daily[s] = dict(sorted(daily[s].items()))
+
+    if changed:
+        data["생성시각"] = now
+        with open(DAILY_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        print("  daily.json 저장 (" + ", ".join(f"{s} {len(daily[s])}일" for s in STORES) + ")")
+    else:
+        print("  일간 베스트: 새로 받을 날짜 없음")
+
+
 def collect_once(is_scheduled=True):
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
     print(f"\n{now} 수집 시작\n")
@@ -511,6 +686,8 @@ def collect_once(is_scheduled=True):
         books = all_books.get(store, [])
         if not books:
             continue
+        if store == "aladin":
+            keep_label_if_unchanged(books, read_csv_rows("aladin_bestseller.csv"), "알라딘 종합")
         last = load_last_snapshot(store, current_hour)
         for book in books:
             prev = last.get(book["제목"], "")
@@ -525,16 +702,40 @@ def collect_once(is_scheduled=True):
     # 📚 분야별 베스트셀러(탑20) 수집 → categories.json
     try:
         cat_data = scrape_categories(now)
+        try:
+            with open("categories.json", encoding="utf-8") as f:
+                old_aladin = json.load(f).get("aladin", {})
+        except Exception:
+            old_aladin = {}
+        for key, books in cat_data.get("aladin", {}).items():
+            keep_label_if_unchanged(books, old_aladin.get(key, []),
+                                    f"알라딘 {CATEGORY_NAMES.get(key, key)}")
         save_categories(cat_data, now)
     except Exception as e:
         print(f"  분야별 수집 실패: {e}")
+
+    # 📆 일간 베스트 (하루 한 번)
+    print("일간 베스트 확인 중...")
+    try:
+        collect_daily(now)
+    except Exception as e:
+        print(f"  일간 베스트 실패: {e}")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--loop", type=int, default=0)
     parser.add_argument("--event", type=str, default="schedule")
+    parser.add_argument("--daily-only", action="store_true",
+                        help="실시간 수집 없이 일간 베스트만 받는다(시험·수동 채우기용)")
     args = parser.parse_args()
+
+    if args.daily_only:
+        try:
+            collect_daily(datetime.now(KST).strftime("%Y-%m-%d %H:%M"), force=True)
+        finally:
+            close_browser()
+        return
 
     is_scheduled = (args.event == "schedule")
 
