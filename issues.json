@@ -1,140 +1,67 @@
 {
-  "generated_at": "2026-12-15T15:18:29.171707+00:00",
+  "generated_at": "2026-12-16T09:27:34.807882+00:00",
   "publisher_filter": "윌북 계열",
   "source": "google (serpapi, qdr:d)",
-  "book_count": 3,
-  "searches_used": 3,
+  "book_count": 2,
+  "searches_used": 2,
   "books": [
     {
       "title": "나뭇잎 프레디 이야기",
-      "author": "레오 버스카글리아",
+      "author": "레오 버스카글리아, 엄유진",
       "publisher": "윌북",
       "brand": "윌북",
       "items": [
         {
-          "title": "26.12.15 (목) 맑음 나뭇잎 프레디 이야기 저자-레오 버스카글 ...",
-          "link": "https://www.instagram.com/p/Dg8nv7jv28e/",
+          "title": "레오 버스카글리아 번역,그림-엄유진 \"우리가 다 죽는다고 ...",
+          "link": "https://www.instagram.com/p/Dg_MwBAo0IN/",
           "source": "Instagram · younglan_archive",
           "published": "",
-          "snippet": "나뭇잎 프레디 이야기 저자-레오 버스카글리아 번역,그림-엄유진 \"프레디, 모르는 것을 두려워하는건 당연한 일이야.\" 다니엘이 말했다. \"하지만 넌 봄이 여름이 되고 ..."
+          "snippet": "나뭇잎 프레디이야기 저자-레오 버스카글리아 번역,그림-엄유진 \"우리가 다 죽는다고?\" 프레디가 물었다. \"그래.\" 다니엘이 말했다. \"살아있는 것은 모두 죽어. 크든 ..."
         },
         {
-          "title": "이벤트 #YES24 #굿즈 - 나뭇잎 프레디 이야기",
-          "link": "https://www.threads.com/@willbooks_pub/post/Dg83ZGejbVE/%EC%9D%B4%EB%B2%A4%ED%8A%B8-yes24-%EA%B5%BF%EC%A6%88-%EB%82%98%EB%AD%87%EC%9E%8E-%ED%94%84%EB%A0%88%EB%94%94-%EC%9D%B4%EC%95%BC%EA%B8%B0%EB%B4%84%EC%97%90-%ED%83%9C%EC%96%B4%EB%82%9C-%EB%82%98%EB%AD%87%EC%9E%8E-%ED%94%84%EB%A0%88%EB%94%94%EA%B0%80%EA%B3%84%EC%A0%88%EC%9D%84-%EC%A7%80%EB%82%98%EB%A9%B0-%EB%A7%88%EC%A3%BC%ED%95%98%EB%8A%94%EB%B3%80%ED%99%94%EC%99%80-%EC%9D%B4%EB%B3%84-%EA%B7%B8%EB%A6%AC%EA%B3%A0-%EC%82%B6%EC%9D%98-%EC%9D%98%EB%AF%B8%EB%96%A8%EC%96%B4%EC%A7%80%EB%8A%94-%EA%B2%83%EC%9D%80-%EC%A0%95%EB%A7%90-%EB%81%9D%EC%9D%BC/",
+          "title": "토큰 10억 개, 입력 한 번이면 끝. Muse에서 코드 EIUBXE를 ...",
+          "link": "https://www.threads.com/@todaysbook_official/post/Dg-3hNDGK8n/%ED%86%A0%ED%81%B0-10%EC%96%B5-%EA%B0%9C-%EC%9E%85%EB%A0%A5-%ED%95%9C-%EB%B2%88%EC%9D%B4%EB%A9%B4-%EB%81%9D-muse%EC%97%90%EC%84%9C-%EC%BD%94%EB%93%9C-eiubxe%EB%A5%BC-%EC%93%B0%EB%A9%B4-%EB%82%98%EB%8F%84-%EC%B9%9C%EA%B5%AC%EB%8F%84-%ED%95%A8%EA%BB%98-%EB%B0%9B%EC%95%84%EC%9A%94/",
           "source": "Threads",
           "published": "",
-          "snippet": "계절이 바뀌고, 나뭇잎이 저마다의 색으로 물들고, 또 떨어집니다. 『나뭇잎 프레디 이야기』는 한 장의 나뭇잎이 봄, 여름, 가을, 겨울을 지나며 맞이하는 삶의 변화를 ..."
-        },
-        {
-          "title": "\"\"행복한 사람일수록 죽음을 생각한다\" 죽는 걸 ... - Instagram",
-          "link": "https://www.instagram.com/reel/Dg9qGt2BGn2/",
-          "source": "Instagram · willbook.zip",
-          "published": "",
-          "snippet": "[나뭇잎 프레디 이야기]는 그의 철학이 담긴 책이다. 겨울이 오면 죽는 존재에 불과한 나뭇잎이지만, 그 안에서도 삶의 의미는 존재한다. 그리고 그건 자신이 결정할 수 ..."
-        },
-        {
-          "title": "블랙 페이퍼 - 국내도서 - 교보문고",
-          "link": "https://product.kyobobook.co.kr/detail/S000222130957?rccode=PC_detail_keyword_223",
-          "source": "국내도서",
-          "published": "14시간 전",
-          "snippet": "나뭇잎 프레디 이야기. 국내도서. 나뭇잎 프레디 이야기. 레오 버스카글리아. 엄유진. 15,120원. 마음의 어휘력. 국내도서. 마음의 어휘력. 조아란. 권희. 이정윤. 15,120 ..."
-        },
-        {
-          "title": "공지사항 : 강남구통합도서관",
-          "link": "https://library.gangnam.go.kr/intro/20001/bbsPostDetail.do?postIdx=63434",
-          "source": "강남구통합도서관",
-          "published": "10시간 전",
-          "snippet": "나뭇잎 프레디 이야기, 레오 버스카글리아 씀, 엄유진 옮김·그림, 월북, 유아, 843-버57ㄴ. 9, 넌 누구니? 이은서 글, 이철민 그림, 다산어린이, 유아, 710-다25ㄷ-v.5. 10 ..."
-        },
-        {
-          "title": "2026년을 빛낸 책 · 2027년을 여는 책",
-          "link": "https://www.aladin.co.kr/events/wevent_redirect.aspx?eventid=319779&srsltid=AY6E962poW6R6dbgDqPRObwzD55T3B3jMIQVATe4gxBoy8fm56vjb-8w",
-          "source": "알라딘",
-          "published": "6시간 전",
-          "snippet": "나뭇잎 프레디 이야기; 레오 버스카글리아 지음, 엄유진 옮김; 15,120원 (10%). 겨울 선물의 전설; 이지은 지음; 18,000원 (10 ..."
-        },
-        {
-          "title": "겨울밤 마음을 데우는 세 가지 이야기 - 에세이/시 - 리디",
-          "link": "https://ridibooks.com/books/5273016415?srsltid=AY6E962vftaTNHRWTUAXc_IW3Nf0a__319h8BYXV8mo4fIm9NPrUwvY4",
-          "source": "리디",
-          "published": "11시간 전",
-          "snippet": "4.0(4). 그랬다고 적었다 · 김애란. 4.8(22). 나뭇잎 프레디 이야기 · 레오 버스카글리아, 엄유진, 엄유진. 0(0). 포문 · 김혼비. 0(0). 기본에 대하여 · 후덕죽. 4.7(3)."
-        },
-        {
-          "title": "심오한 도끼형님의 <카라마조프가의 형제들>을 읽는 사이 ...",
-          "link": "https://www.instagram.com/p/Dg9KX9HI5zt/",
-          "source": "Instagram",
-          "published": "",
-          "snippet": "<나뭇잎 프레디 이야기> 죽음도 삶의 일부임을 나뭇잎의 생애를 통해 두려워하지 말라는 어른과 아이가 모두 볼 수 있는 그림책 오래전 베스트셀러였던< ..."
-        }
-      ],
-      "item_count": 8,
-      "time_range": "qdr:d"
-    },
-    {
-      "title": "겨울 속으로",
-      "author": "군나르 군나르손, 손화수",
-      "publisher": "윌북",
-      "brand": "윌북",
-      "items": [
-        {
-          "title": "겨울속으로 | 겨울 K-POP 댄스팝 | 하얀 눈 위를 달려가자",
-          "link": "https://www.youtube.com/watch?v=4FWBuRmG50A",
-          "source": "YouTube",
-          "published": "23시간 전",
-          "snippet": "겨울속으로 — yylee4104 리프트 위에서 처음 만난 너와의 겨울. 하얀 눈 위를 달려가는 이 길이 끝나지 않았으면 하는 마음. [Intro] 눈이 와, 네가 와 겨울이 시작돼 ..."
-        },
-        {
-          "title": "점점 겨울 속으로 빠지는 공릉동 영산홍",
-          "link": "https://www.facebook.com/groups/pictureslovekorea/posts/3287834724743678/",
-          "source": "Facebook · 사진사랑",
-          "published": "",
-          "snippet": "점점 겨울 속으로 빠지는 공릉동 영산홍 ; 동백꽃도 피는데 축제들도 펼치는 아름다운 대한민국."
+          "snippet": "마음이 복잡한 날이라면 레오 버스카글리아 작가의 『나뭇잎 프레디 이야기』를 펼쳐 보세요. 독립서점에서 읽기 좋은 하루입니다. 겨울 오전, 비 내리는 날씨엔 마음 ..."
         },
         {
           "title": "윌북 (@willbooks_pub) • Instagram photos and videos",
           "link": "https://www.instagram.com/willbooks_pub/",
           "source": "Instagram · willbooks_pub",
           "published": "",
-          "snippet": "#신간알림 #겨울속으로 ❄️ 누군가를 위해 매년 같은 길을 걷는다는 것. ❝살아 있는 것이든 죽은 ..."
+          "snippet": "어린아이에게는 삶과 죽음을 처음 마주하게 하고, 어른에게는 살아가는 의미를 다시 생각하게 하는 책. 『나뭇잎 프레디 이야기』 레오 버스카글리아 | 윌북 여러분은 ..."
         },
         {
-          "title": "첫눈의 편지(윤소영 시인)",
-          "link": "https://www.youtube.com/watch?v=9XYFnlLG4Os",
-          "source": "YouTube · 시인의 노래",
-          "published": "16시간 전",
-          "snippet": "... 겨울 속으로 사라진다 나무들은 흰 이불 속에서 잎들을 껴안고 떨어진 것들은 땅속에서 겨울을 견딘다 첫눈은 아무도 깨우지 않는 종 소란을 지우고 말한다 천천히 ..."
+          "title": "다정의 농도 - 국내도서 - 교보문고",
+          "link": "https://product.kyobobook.co.kr/detail/S000222022035?rccode=MO_detail_keyword_223",
+          "source": "국내도서",
+          "published": "21시간 전",
+          "snippet": "나뭇잎 프레디 이야기. 국내도서. 나뭇잎 프레디 이야기. 레오 버스카글리아. 엄유진. 15,120원. 마음의 어휘력. 국내도서. 마음의 어휘력. 조아란. 권희. 이정윤. 15,120 ..."
         },
         {
-          "title": "'雪國 仙子嶺' 대한민국 대표 설국 선자령. 하얀 눈이 뒤덮힌 세상, ...",
-          "link": "https://www.instagram.com/reel/Dg807X0IF7J/",
-          "source": "Instagram · abel_on_fire",
-          "published": "13시간 전",
-          "snippet": "오늘, 나는 겨울 동화의 주인공.** ❄️ 겨울 동화 속으로, 선자령 가는 길 온 세상이 하얗게 물든 날, 설렘을 안고 겨울 속으로 걸어간다. 오래도록 기억하고 싶은 ..."
+          "title": "인지과학 좋은책 발견 - 독서 마이너 갤러리",
+          "link": "https://gall.dcinside.com/mgallery/board/view/?id=reading&no=861937&t=cv&page=1",
+          "source": "갤러리",
+          "published": "9시간 전",
+          "snippet": "이미지 <나뭇잎 프레디 이야기> (2026). 신간 ; ㅇㅇ(61.78); 06:28; 조회 49; 추천 1 · 0 · 이미지 안카 1도 공감 안되면 내 문제임? 일반; Labeling; 06:08; 조회 203 ..."
         },
         {
-          "title": "점점 겨울 속으로 빠지는 공릉동 영산홍",
-          "link": "https://www.facebook.com/kimjaecheon/posts/%EC%A0%90%EC%A0%90-%EA%B2%A8%EC%9A%B8-%EC%86%8D%EC%9C%BC%EB%A1%9C-%EB%B9%A0%EC%A7%80%EB%8A%94-%EA%B3%B5%EB%A6%89%EB%8F%99-%EC%98%81%EC%82%B0%ED%99%8D/29764076579900887/",
-          "source": "Facebook · 김재천",
-          "published": "11시간 전",
-          "snippet": "점점 겨울 속으로 빠지는 공릉동 영산홍 · 오늘 오후 공릉동 경춘선숲길 내 사랑 감국 · 아름다운 공릉동 경춘선숲길 남천 열매."
+          "title": "나도 팬이 될거 같아~",
+          "link": "https://www.threads.com/@siru._.81/post/Dg-GDm0k0wR/%EB%82%98%EB%8F%84-%ED%8C%AC%EC%9D%B4-%EB%90%A0%EA%B1%B0-%EA%B0%99%EC%95%84/",
+          "source": "Threads",
+          "published": "",
+          "snippet": "“우주는 우리의 삶과 죽음을 통해 끝없이 흘러간다. 나뭇잎 프레디 이야기를 만난 이후의 모든 가을은 사유의 계절이 될 수밖에 없다. “."
         },
         {
-          "title": "강물이 멈추면 비로소 열리는 길, 1년에 딱 한 달만 허락된 '얼음 ...",
-          "link": "https://www.youtube.com/watch?v=xofaUU1-aYE",
-          "source": "YouTube · Hallyurism",
-          "published": "18시간 전",
-          "snippet": "... 겨울 속으로 떠나는 낭만 기행 ⛰️ 소이산 (강원 철원군 철원읍 사요리 산1) 철원평야를 한눈에 내려다볼 수 있는 최고의 전망대입니다. 겨울이면 끝없이 펼쳐진 평야 ..."
-        },
-        {
-          "title": "- 인생이 너에게 레몬을 주면 레모네이드를 만들어야지 달고 ...",
-          "link": "https://www.threads.com/@for.rest.me/post/Dg8y5ORkugj/-%EC%9D%B8%EC%83%9D%EC%9D%B4-%EB%84%88%EC%97%90%EA%B2%8C-%EB%A0%88%EB%AA%AC%EC%9D%84-%EC%A3%BC%EB%A9%B4-%EB%A0%88%EB%AA%A8%EB%84%A4%EC%9D%B4%EB%93%9C%EB%A5%BC-%EB%A7%8C%EB%93%A4%EC%96%B4%EC%95%BC%EC%A7%80artworkingrogress/",
-          "source": "Threads · for.rest.me",
-          "published": "14시간 전",
-          "snippet": "산더미 같은 작업들을 붙여나가고, 젯소칠을 하고, 2차로 배추를 절이고, 물김치와 석박지를 담그고, 전시 미팅을 갖으며 겨울 속으로 들어가고 있다."
+          "title": "7살의 나를 다시 만난다면 - 에세이/시 - 전자책",
+          "link": "https://ridibooks.com/books/1054000223?srsltid=AY6E963SosXzxRVQYYw_wD2UJKywbp3S1JJaZuwNsRDBpbs2PGeUjyuR",
+          "source": "리디",
+          "published": "19시간 전",
+          "snippet": "4.0(4). 그랬다고 적었다 · 김애란. 4.8(22). 나뭇잎 프레디 이야기 · 레오 버스카글리아, 엄유진, 엄유진. 0(0). 포문 · 김혼비. 0(0). 기본에 대하여 · 후덕죽. 4.7(3)."
         }
       ],
-      "item_count": 8,
+      "item_count": 7,
       "time_range": "qdr:d"
     },
     {
@@ -144,18 +71,18 @@
       "brand": "윌북주니어",
       "items": [
         {
-          "title": "자연과학",
-          "link": "https://m.yes24.com/category/display/001001002",
+          "title": "그동안 몰랐던 별의별 우주의학 이야기",
+          "link": "https://www.yes24.com/product/goods/205616983",
           "source": "예스24",
-          "published": "3시간 전",
-          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 아게도리도리 글그림/박재현 역/장홍제 감수 윌북 ..."
+          "published": "10시간 전",
+          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 아게도리도리 글그림/박재현 역/장홍제 감수. 17,820원 (10% 할인). 이기적 유전자 The Selfish Gene : 50주년 ..."
         },
         {
-          "title": "[전자책] [단독] 괴테, 오늘의 불안까지 사랑할 것",
-          "link": "https://m.yes24.com/goods/detail/204349065",
+          "title": "발밑에서도 시간은 흐른다 | 마샤 비외르너루드 | 위즈덤하우스",
+          "link": "https://www.yes24.com/product/goods/205633416",
           "source": "예스24",
-          "published": "8시간 전",
-          "snippet": "박재현의 다른 상품. eBook. 원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 14,850원. 원소 원정대 ..."
+          "published": "10시간 전",
+          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 아게도리도리 글그림/박재현 역/장홍제 감수. 17,820원 (10% 할인). 이기적 유전자 The Selfish Gene : 50주년 ..."
         }
       ],
       "item_count": 2,
