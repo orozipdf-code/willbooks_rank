@@ -1,71 +1,130 @@
 {
-  "generated_at": "2026-12-18T00:18:37.977626+00:00",
+  "generated_at": "2026-12-19T00:11:05.405120+00:00",
   "publisher_filter": "윌북 계열",
   "source": "google (serpapi, qdr:d)",
-  "book_count": 2,
-  "searches_used": 2,
+  "book_count": 3,
+  "searches_used": 3,
   "books": [
     {
+      "title": "원소 원정대",
+      "author": "아게도리도리",
+      "publisher": "윌북주니어",
+      "brand": "윌북주니어",
+      "items": [
+        {
+          "title": "교보문고 주간 베스트 TOP 10 · 청소년",
+          "link": "https://www.threads.com/@seak.books/post/DhEzEqFEZID/%EA%B5%90%EB%B3%B4%EB%AC%B8%EA%B3%A0-%EC%A3%BC%EA%B0%84-%EB%B2%A0%EC%8A%A4%ED%8A%B8-top-10-%EC%B2%AD%EC%86%8C%EB%85%841-10%EB%8C%80%EA%B0%80-10%EB%8C%80%EC%97%90%EA%B2%8C-%EC%B5%9C%EA%B7%9C%EB%8B%B4%ED%83%80%EB%9D%BC%EC%8B%9C%EC%8A%A42-%EB%AA%A8%EB%AA%A8-%EB%AF%B8%ED%95%98%EC%97%98-%EC%97%94%EB%8D%B03-%EC%9B%90%EC%86%8C-%EC%9B%90%EC%A0%95%EB%8C%80-%EC%95%84%EA%B2%8C%EB%8F%84%EB%A6%AC%EB%8F%84%EB%A6%AC4-%EC%8B%9C%ED%95%9C%EB%B6%80-%EB%B0%B1%EC%9D%80%EB%B3%845-%EC%95%84/",
+          "source": "Threads · seak.books",
+          "published": "",
+          "snippet": "1. 『10대가 10대에게』 - 최규담(타라시스) 2. 『모모』 - 미하엘 엔데 3. 『원소 원정대』 - 아게도리도리 4. 『시한부』 - 백은별 5. 『아몬드(청소년)』 - 손원평 6."
+        },
+        {
+          "title": "추천⭐️⭐️⭐️⭐️ 야구에 관심있는 어린이에게 추천하는 책 ...",
+          "link": "https://www.instagram.com/p/DhFzVydyiHJ/",
+          "source": "Instagram · doto.reads",
+          "published": "",
+          "snippet": "<원소 원정대> 마롱이는 이 책을 읽으며 여러 원소의 이름을 자연스럽게 익혔어요. 원소 캐릭터와 성질이 연결되어 있어 외우려고 애쓰지 않아도 재미있게 접할 수 ..."
+        },
+        {
+          "title": "자연과학",
+          "link": "https://m.yes24.com/category/display/001001002",
+          "source": "예스24",
+          "published": "3시간 전",
+          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 아게도리도리 글그림/박재현 역/장홍제 감수 윌북 ..."
+        },
+        {
+          "title": "악령이 출몰하는 세상 | 칼 에드워드 세이건 | 사이언스북스",
+          "link": "https://www.yes24.com/product/goods/206549773",
+          "source": "예스24",
+          "published": "16시간 전",
+          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 아게도리도리 글그림/박재현 역/장홍제 감수. 17,820원 (10% 할인). 이기적 유전자 The Selfish Gene : 50주년 ..."
+        },
+        {
+          "title": "코스모스 | 칼 에드워드 세이건 | 사이언스북스",
+          "link": "https://www.yes24.com/product/goods/206526855",
+          "source": "예스24",
+          "published": "16시간 전",
+          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 아게도리도리 글그림/박재현 역/장홍제 감수. 17,820원 (10% 할인). 이기적 유전자 The Selfish Gene : 50주년 ..."
+        },
+        {
+          "title": "콘택트 | 칼 에드워드 세이건 | 사이언스북스",
+          "link": "https://www.yes24.com/product/goods/206529427",
+          "source": "예스24",
+          "published": "17시간 전",
+          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 아게도리도리 글그림/박재현 역/장홍제 감수. 17,820원 (10% 할인). 이기적 유전자 The Selfish Gene : 50주년 ..."
+        },
+        {
+          "title": "멜로우TV 팀 나빠 추리 탐정단 2",
+          "link": "https://www.yes24.com/product/goods/205544446",
+          "source": "예스24",
+          "published": "2시간 전",
+          "snippet": "원소 원정대: 118개 캐릭터로 마스터하는 주기율표 공략집. 아게도리도리 글그림/박재현 역/장홍제 감수 ..."
+        }
+      ],
+      "item_count": 7,
+      "time_range": "qdr:d"
+    },
+    {
       "title": "내면 근력",
-      "author": "짐 머피, 지여울",
+      "author": "짐 머피",
       "publisher": "윌북",
       "brand": "윌북",
       "items": [
         {
-          "title": "짐 머피 <내면근력> 읽으면 불안함이 사라지는 신기한 책💪 ...",
-          "link": "https://www.instagram.com/reel/DhDB7oYxnh8/",
-          "source": "Instagram · shining___books",
+          "title": "올해 윌북의 베스트셀러, 《내면 근력》. ...",
+          "link": "https://www.instagram.com/p/DhFivuNFccB/",
+          "source": "Instagram · willbooks_pub",
           "published": "",
-          "snippet": "멘탈을 붙잡기 위해 여러 책들을 읽고 있는데, 이번에 읽은 '내면근력'은 원론적이면서도 평소 잊고 있었던 중요한 부분들을 건드려주는 책이였다. 열심히 살고 있지만, ..."
+          "snippet": "《내면 근력》이 예스24 '올해의 책'에 선정되었습니다. 윌북 사옥에 축하 케이크가 도착해 모두가 함께 축하했어요. 근력도 한입씩 나눠 먹고, 촛불도 불었습니다. \" ..."
         },
         {
-          "title": "불안 없는 아이 : 하버드 의대 임상심리학자의 내면 근력 수업",
-          "link": "https://lib.cne.go.kr/api/srch/bookDetail.do?regNo=EMB000245341&retType=newBookList&pageIndex=1786&menuId=MNU_0000000000000032%2CMNU_0000000000000604",
-          "source": "충청남도교육청통합도서관",
-          "published": "20시간 전",
-          "snippet": "불안 없는 아이 : 하버드 의대 임상심리학자의 내면 근력 수업 ; 발생처: 교양인 / 발행일자 : 2026 ; 저자: 메러디스 엘킨스 지음 ; 고연수 옮김 ; 도서관명: 충청남도교육청 ..."
-        },
-        {
-          "title": "하루를 망쳤다면 세계 1위 선수들의 내면근력 루틴 ...",
-          "link": "https://www.youtube.com/shorts/fGyvQkwm4M4",
-          "source": "YouTube · 사이북 [PsyBook] | 건강습관연구소",
-          "published": "13시간 전",
-          "snippet": "하루를 망쳤다면 세계 1위 선수들의 내면근력 루틴, 내면근력 | 사이북. Like. 0. Share. Video unavailable. This content isn't available. Skip video."
-        },
-        {
-          "title": "휘경어린이도서관",
-          "link": "https://www.l4d.or.kr/hgc/index.do",
-          "source": "동대문구립도서관",
+          "title": "제358차 지구인독서회-불확실성의 시대, 내면 근력을 키우는 ...",
+          "link": "https://uri.or.kr:44340/discussion/102",
+          "source": "산학연구원",
           "published": "12시간 전",
-          "snippet": "내면 근력 : 결국 멘탈 게임이다 표지 내면 근력 : 결국 멘탈 게임이다; 두고 온 여름 : 성해나 소설 표지 두고 온 여름 : 성해나 소설. 더보기 · 소맥거핀의 인체 친구들 ..."
+          "snippet": "『내면 근력』 역시 성공을 위한 기술을 소개하는 책이 아니라, '어떻게 성공할 것인가'보다 '어떤 상태로 살아갈 것인가'를 묻는 책이다. 결과보다 과정, 경쟁보다 ..."
         },
         {
-          "title": "미니 주걱 - 『아틀리에 스미다』 출간 이벤트",
-          "link": "https://event.yes24.com/detail?eventNo=279212",
+          "title": "청년패스 베스트",
+          "link": "https://www.yes24.com/product/category/youthpassbestseller?categoryNumber=001001026002",
           "source": "예스24",
           "published": "21시간 전",
-          "snippet": "... AI 시대 자녀교육 절대원칙』 출간 이벤트 - 자녀교육 절대원칙 노트 · 『하지 마 국어 공부』 출간 이벤트 - 워크북 · 『우리 아이 내면 근력』 - 스스로 타이머."
+          "snippet": "내면 근력. 미리보기. [도서] 내면 근력 내면 근력 새창이동 · 짐 머피 저/지여울 역 윌북(willbook) 2026년 04월. 구매혜택: 2026 온라인 북페어. 10% 19,800원 22,000원 ..."
         },
         {
-          "title": "멘탈이 센 게 아니라 회복 루틴이 빠르다 | 내면 근력",
-          "link": "https://www.youtube.com/shorts/XK83V60hse8",
-          "source": "YouTube",
-          "published": "",
-          "snippet": "김독서 EP.06 | 내면 근력 · 인간력 (김주환 외) \"외부 변수에 흔들리지 않는 사람은 멘탈이 센 게 아니라 '회복 루틴'이 빠르다.\" 1. 멘탈은 성격이 아니라 근육 ..."
-        },
-        {
-          "title": "뛰기 좋겠다 ㅎㅎ",
-          "link": "https://www.threads.com/@vaserin222/post/DhDeRCtE0kj/%EB%9B%B0%EA%B8%B0-%EC%A2%8B%EA%B2%A0%EB%8B%A4-%E3%85%8E%E3%85%8E/",
-          "source": "Threads · vaserin222",
-          "published": "",
-          "snippet": "운동을 꾸준히 해야 하는 이유 1. 체력이 좋아진다 2. 건강해진다 3. 잡생각이 줄어든다 4. 긍정 도파민이 분비된다 5. 내면 근력도 성장한다."
-        },
-        {
-          "title": "1분의 재발견 - 교보문고 - 국내도서",
-          "link": "https://product.kyobobook.co.kr/detail/S000221806225",
-          "source": "국내도서",
+          "title": "독서와 무제한 친해지리",
+          "link": "https://www.millie.co.kr/?airbridge_referrer=airbridge%3Dtrue%26client_id%3D25c30483-5a21-4bb8-a1de-bc0c9dfd04e6%26event_uuid%3D662d08c0-9449-40fa-aaf0-e760c947d9e4%26referrer_timestamp%3D1794757467842%26short_id%3D34wrqod%26channel%3Dsns%26campaign%3Dwebnovel%26tracking_template_id%3Db2a4404bcd15adb9181f24b04eca3661%26ad_group%3Dx%26content%3Ddarksea%26term%3Dimage%26og_tag_id%3D701510435%26routing_short_id%3D34wrqod&utm_source=sns&utm_campaign=webnovel&utm_term=image&utm_content=darksea",
+          "source": "밀리의서재",
           "published": "14시간 전",
-          "snippet": "내면 근력. 국내도서. 내면 근력. 짐 머피. 지여울. 19,800원. 오직 행동만이 삶을 바꾼다. 국내도서. 오직 행동만이 삶을 바꾼다. 개리 비숍. 정지현. 18,000원."
+          "snippet": "내면 근력. 짐 머피 지음 / 지여울 옮김. 담기. 내년을 미리 읽고,<br>한국 소설로 마음을 데우고! 대표. 내년을 미리 읽고, 한국 소설로 마음을 데우고! 트렌드 ..."
+        },
+        {
+          "title": "교보문고 주간 베스트 TOP 10 · 자기계발 1. ...",
+          "link": "https://www.threads.com/@seak.books/post/DhEzHKRkWbU/%EA%B5%90%EB%B3%B4%EB%AC%B8%EA%B3%A0-%EC%A3%BC%EA%B0%84-%EB%B2%A0%EC%8A%A4%ED%8A%B8-top-10-%EC%9E%90%EA%B8%B0%EA%B3%84%EB%B0%9C1-%EA%B0%90%EC%A0%95%EC%9D%84-%EB%8B%A4%EC%8A%A4%EB%A6%AC%EB%A9%B4-%EC%9D%B8%EC%83%9D%EC%9D%B4-%EB%8B%AC%EB%9D%BC%EC%A7%84%EB%8B%A4-%EB%8D%B0%EC%9D%B4%EB%B9%84%EB%93%9C-j-%EB%A6%AC%EB%B2%84%EB%A7%8C2-%EC%95%84%EC%A3%BC-%EC%9E%91%EC%9D%80-%EC%8A%B5%EA%B4%80%EC%9D%98-%ED%9E%98-%EC%A0%9C%EC%9E%84%EC%8A%A4-%ED%81%B4%EB%A6%AC%EC%96%B43-%EB%B6%80%EC%B2%98%EB%8B%98-/",
+          "source": "Threads · seak.books",
+          "published": "",
+          "snippet": "... 대화력』 - 희렌최 7. 『똑똑한 사람은 어떻게 말하는가』 - 이시한 8. 『퍼플필』 - 진쏠미 9. 『더 루틴』 - 엄재두 10. 『내면 근력』 - 짐 머피. 2. Related threads."
+        },
+        {
+          "title": "쿠팡이 추천하는 윌북 관련 혜택과 특가",
+          "link": "https://pages.coupang.com/p/178839",
+          "source": "쿠팡",
+          "published": "23시간 전",
+          "snippet": "내면 근력, 윌북, 짐 머피. 10% 22,000원. 19,800원. ROCKET TOMORROW. 내일(토) 도착. 새 상품, 박스 훼손, 반품 - 최상, 반품 - 상 (53)최저19,800원."
+        },
+        {
+          "title": "최고의 순간은 - ‥‥향기 ♡ 명언글 - 향기있는 좋은글",
+          "link": "https://m.cafe.daum.net/dreamt/SR5P/7961?svc=AXZ",
+          "source": "Daum 카페",
+          "published": "23시간 전",
+          "snippet": "... 마음에서 온다 짐 머피의 내면 근력에서. 다음검색. 현재 게시글 추가 기능 열기. 북마크; 신고 센터로 신고. ‥‥향기 ♡ 명언글 다른글. 이전 현재페이지 1234 다음."
+        },
+        {
+          "title": "당신의 별자리 운세에 꼭 맞는 크리스마스 선물!",
+          "link": "https://www.vogue.co.kr/2026/12/18/%EB%8B%B9%EC%8B%A0%EC%9D%98-%EB%B3%84%EC%9E%90%EB%A6%AC-%EC%9A%B4%EC%84%B8%EC%97%90-%EA%BC%AD-%EB%A7%9E%EB%8A%94-%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4-%EC%84%A0%EB%AC%BC/",
+          "source": "Vogue korea",
+          "published": "23시간 전",
+          "snippet": "내면 근력짐 머피. (2026, 윌북). 구매하러 가기. 게자리(6/22~7/22). 토성의 영향력에서 벗어나게 됩니다. 현재 게자리를 둘러싼 여러 일이나 책임이 더 이상 과중하게 ..."
         }
       ],
       "item_count": 8,
@@ -73,65 +132,65 @@
     },
     {
       "title": "나뭇잎 프레디 이야기",
-      "author": "레오 버스카글리아, 엄유진",
-      "publisher": "윌북",
+      "author": "레오 버스카글리아",
+      "publisher": "윌북(willbook)",
       "brand": "윌북",
       "items": [
         {
-          "title": "책이 잔뜩 들어 있는 박스를 뜯은 후 책은 정리하지도 않은 채 ...",
-          "link": "https://www.instagram.com/p/DhCQ8tEz7tj/",
-          "source": "Instagram · itda.bookstore",
+          "title": "\"시체를 보면서 삶을 깨우치는 남방불교의 특별한 수행\" 인도 ...",
+          "link": "https://www.instagram.com/reel/DhFYflThyKU/",
+          "source": "Instagram · willbook.zip",
           "published": "",
-          "snippet": "『나뭇잎 프레디 이야기』는 한 장의 나뭇잎이 봄, 여름, 가을, 겨울을 지나며 맞이하는 삶의 변화를 담담하게 그려낸 책입니다. 이 작은 이야기를 읽은 많은 독자분들의 ..."
+          "snippet": "시체를 통해 진리를 깨우치는 스님들처럼 우리도 삶을 되새길 수 있는 시간을 가져보면 어떨까요? 참고도서 : 『나뭇잎 프레디 이야기』 #나뭇잎프레디이야기 ..."
         },
         {
-          "title": "#나뭇잎프레디이야기#철학그림책#죽음에대하여#인생이란",
-          "link": "https://www.instagram.com/p/DhCWaDgCPpl/",
-          "source": "Instagram · lovelyshy_book",
+          "title": "교보문고 주간 베스트 TOP 10 · 에세이",
+          "link": "https://www.threads.com/@seak.books/post/DhEzepQkeJd/%EA%B5%90%EB%B3%B4%EB%AC%B8%EA%B3%A0-%EC%A3%BC%EA%B0%84-%EB%B2%A0%EC%8A%A4%ED%8A%B8-top-10-%EC%97%90%EC%84%B8%EC%9D%B41-%EB%9D%BC%EC%9D%B4%EC%98%A8%EC%A6%88-%EB%B8%94%EB%A3%A8-%EA%B7%B8-%EC%9E%90%EC%B2%B4-%EC%9C%A4%EC%8A%B9%EC%9E%AC2-%EB%A7%88%EC%9D%8C%EC%9D%98-%EC%96%B4%ED%9C%98%EB%A0%A5-%EC%A1%B0%EC%95%84%EB%9E%80-%EC%99%B83-%EB%82%98%EB%8A%94-%EB%8B%B9%EC%8B%A0%EC%9D%B4-%EB%B9%88%ED%8B%88%EC%97%86%EC%9D%B4-%ED%96%89%EB%B3%B5%ED%96%88%EC%9C%BC%EB%A9%B4-%EC%A2%8B%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4/",
+          "source": "Threads · seak.books",
           "published": "",
-          "snippet": "[독서] 나뭇잎 프레디 이야기 너무 예쁜 그림이 인상적이었어요. 책장을 덮고 나서도 마음에 남는 건 \"프레디는 지금 어느 나뭇가지에서 꿈꾸고 있을까?"
+          "snippet": "『나뭇잎 프레디 이야기』 - 레오 버스카글리아 2. 『마음의 어휘력』 - 조아란 외 3. 『자연의 것들은 그저 자란다』 - 이윤 리 4. 『기분이 태도가 되지 말자 ..."
         },
         {
-          "title": "🍂 나뭇잎 프레디 이야기, 어른에게도 그림책이 필요한 이유 ...",
-          "link": "https://www.instagram.com/reel/DhDBpvCyAHu/",
-          "source": "Instagram",
-          "published": "",
-          "snippet": "그림책 『나뭇잎 프레디 이야기』를 통해 삶의 변화와 이별, 그리고 받아들임에 대해 이야기 나누었습니다. 책 속 프레디의 여정을 따라가며 질문을 던져봅니다. 나는 ..."
-        },
-        {
-          "title": "- 오늘의 만화 62 장 지오노 | 플로랑스 르봉발레",
-          "link": "https://www.threads.com/@nearbook/post/DhCbx8vI3gw/-%EC%98%A4%EB%8A%98%EC%9D%98-%EB%A7%8C%ED%99%94-62%EC%9E%A5-%EC%A7%80%EC%98%A4%EB%85%B8-%ED%94%8C%EB%A1%9C%EB%9E%91%EC%8A%A4-%EB%A5%B4%EB%B4%89%EB%B0%9C%EB%A0%88-%EB%8B%A4%EB%8B%88%EC%97%98-%EC%B9%B4%EC%82%AC%EB%82%98%EB%B8%8C-%EB%B0%95%EC%9E%AC%EC%97%B0-%EB%82%98%EB%AC%B4%EB%A5%BC-%EC%8B%AC%EC%9D%80-%EC%82%AC%EB%9E%8C-%ED%83%90%EC%9E%A5-%EC%A7%80%EC%98%A4%EB%85%B8%EC%9D%98-%EC%86%8C%EC%84%A4-%EA%B7%B8%EB%A6%BC%EC%B1%85%EC%9C%BC%EB%A1%9C%EB%8F%84-%EB%84%90%EB%A6%AC-%EC%95%8C%EB%A0%A4%EC%A7%84-%EB%82%98%EB%AC%B4%EB%A5%BC-%EC%8B%AC%EC%9D%80/",
-          "source": "Threads",
-          "published": "",
-          "snippet": "나뭇잎 프레디 이야기 ✍️레오 바스칼글리아 🖼️ 엄유진 옮기고 그림. 나뭇잎 하나의 생애를 통해 삶과 존재의 의미를 생각하게 하는 책이다. 프레디는 수많은 ..."
-        },
-        {
-          "title": "양지회관의 소년 세계로 향하다 - 교보문고",
-          "link": "https://product.kyobobook.co.kr/detail/S000218363946?rccode=PC_detail_keyword_223&pcMode=on",
+          "title": "아버지가 딸에게 들려준 이야기들 - 교보문고",
+          "link": "https://product.kyobobook.co.kr/detail/S000000604053?pcMode=on",
           "source": "국내도서",
-          "published": "23시간 전",
-          "snippet": "나뭇잎 프레디 이야기. 국내도서. 나뭇잎 프레디 이야기. 레오 버스카글리아. 엄유진. 15,120원. 타카하시 명언 일력 365. 국내도서. 타카하시 명언 일력 365. 타카하시 ..."
+          "published": "9시간 전",
+          "snippet": "나뭇잎 프레디 이야기. 국내도서. 나뭇잎 프레디 이야기. 레오 버스카글리아. 엄유진. 15,120원. 마음의 어휘력. 국내도서. 마음의 어휘력. 조아란. 권희. 이정윤. 15,120 ..."
         },
         {
-          "title": "꽝 없는 룰렛 적립금 최대 2천원",
-          "link": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319875&srsltid=AY6E962A4KA0nuRo3kQmW3JbrrR4_M6m-te0Flrm1qiEmcK2lzkDTwDz",
-          "source": "알라딘",
-          "published": "23시간 전",
-          "snippet": "나뭇잎 프레디 이야기 레오 버스카글리아 지음, 엄유진 옮김 15,120원(10%). 빨강의 자서전 앤 카슨 지음, 민승남 옮김 13,500원 ..."
+          "title": "역삼도서관(역삼1동)",
+          "link": "https://library.gangnam.go.kr/yslib/index.do",
+          "source": "강남구통합도서관",
+          "published": "3시간 전",
+          "snippet": "나뭇잎 프레디 이야기; [SF] 내가 숨 쉬는 모든 곳= Everywhere i breathe ..."
         },
         {
-          "title": "쉬는 날이라, 대구도서관에 다녀왔습니다. 장욱관 허수경 ...",
-          "link": "https://www.threads.com/@jhhan_81/post/DhCVqOykYzc/%EC%89%AC%EB%8A%94-%EB%82%A0%EC%9D%B4%EB%9D%BC-%EB%8C%80%EA%B5%AC%EB%8F%84%EC%84%9C%EA%B4%80%EC%97%90-%EB%8B%A4%EB%85%80%EC%99%94%EC%8A%B5%EB%8B%88%EB%8B%A4%EC%9E%A5%EC%9A%B1%EA%B4%80-%ED%97%88%EC%88%98%EA%B2%BD-%EB%B0%B1%EC%84%9D-%EC%8B%9C%EC%A7%91%EC%9D%B4%EC%B2%AD%EC%A4%80-%EB%8B%B9%EC%8B%A0%EB%93%A4%EC%9D%98-%EC%B2%9C%EA%B5%AD/",
-          "source": "Threads · jhhan_81",
+          "title": "하삐! 왜 내 이야기는 없어? - 에세이/시 - 전자책",
+          "link": "https://ridibooks.com/books/893005193?_rdt_sid=category_new_releases&_rdt_idx=36&_rdt_arg=111&srsltid=AY6E962TQkdn8SLP7zts4FGBnlh3l4btBlGr6jQ-VWTW0RB8Ei9RhJbm",
+          "source": "리디",
+          "published": "12시간 전",
+          "snippet": "4.0(4). 나뭇잎 프레디 이야기 · 레오 버스카글리아, 엄유진, 엄유진. 0(0). 기본에 대하여 · 후덕죽. 4.7(3). 나는 당신이 빈틈없이 행복했으면 좋겠습니다 · 이혁. 0 ..."
+        },
+        {
+          "title": "2026년 12월 노란우산 그림책 구독 ​ 12월에 함께 읽을 ...",
+          "link": "https://www.instagram.com/p/DhFPzdQByFn/",
+          "source": "Instagram · yellowbook640",
           "published": "",
-          "snippet": "... 《 나뭇잎 프레디 이야기 》. 재입고 《 호루몽 》. 먼산엔 눈이 쌓이고 책뜰엔 책이 쌓입니다. 난로를 꺼내놓았어요! 한가롭게 책읽으며 꾸벅~꾸벅~ 졸기 딱 좋은 ..."
+          "snippet": "... 나뭇잎프레디이야기 (26년 11월 신간/주문 도서) @willbooks_pub #저승도섬인것처럼 (26년 11월 신간/ 주문 도서) @nandaisart 그림책, 봄에서는 그림책을 직접 보고 ..."
         },
         {
-          "title": "초간단 초귀염 1일 1냥 고양이+1멍 강아지+1퐁당 물속 세상 ...",
-          "link": "https://m.gsshop.com/prd/prd.gs?prdid=1116972813&rank=4&ispre=Y&mseq=444059",
-          "source": "GS홈쇼핑",
-          "published": "11시간 전",
-          "snippet": "상품이미지. 나뭇잎 프레디 이야기 (양장). 판매가 15,120원. 무료배송. 상품이미지. [삼성출판사] 블루버드 명작동화 전20권. 판매가 99,000원. 무료배송. 상품이미지."
+          "title": "교보문고 주간 베스트 TOP 10 · 가정생활",
+          "link": "https://www.threads.com/@seak.books/post/DhEzWLJkQqc/%EA%B5%90%EB%B3%B4%EB%AC%B8%EA%B3%A0-%EC%A3%BC%EA%B0%84-%EB%B2%A0%EC%8A%A4%ED%8A%B8-top-10-%EA%B0%80%EC%A0%95%EC%83%9D%ED%99%9C1-%EC%9E%84%EC%8B%A0-%EC%B6%9C%EC%82%B0-%EC%9C%A1%EC%95%84-%EB%8C%80%EB%B0%B1%EA%B3%BC2026-2027-%EC%82%BC%EC%84%B1%EC%B6%9C%ED%8C%90%EC%82%AC-%ED%8E%B8%EC%A7%91%EB%B6%802-%EC%B5%9C%EB%AF%BC%EC%A4%80%EC%9D%98-%EC%95%84%EB%93%A4%EC%BD%94%EC%B9%AD-%EB%B0%B1%EA%B3%BC-%EC%B5%9C%EB%AF%BC%EC%A4%803-03%EC%84%B8-/",
+          "source": "Threads · seak.books",
+          "published": "",
+          "snippet": "『나뭇잎 프레디 이야기』 - 레오 버스카글리아 2. 『마음의 어휘력』 - 조아란 외 3. 『자연의 것들은 그저 자란다』 - 이윤 리 4. 『기분이 태도가 되지 말자 ..."
+        },
+        {
+          "title": "오 마이 레트로 | 박은선 | 나무의마음",
+          "link": "https://www.yes24.com/product/goods/206583815?ReviewYn=Y",
+          "source": "예스24",
+          "published": "2시간 전",
+          "snippet": "나뭇잎 프레디 이야기. 레오 버스카글리아 저/엄유진 역. 15,120원 (10% 할인). 신경 끄기의 기술 한교동 에디션 미니북 세트. 마크맨슨 저/한재호 역. 17,100원 (10% 할인)."
         }
       ],
       "item_count": 8,
