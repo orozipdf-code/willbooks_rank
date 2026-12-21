@@ -1,8 +1,68 @@
 {
-  "generated_at": "2026-12-19T23:46:25.976999+00:00",
+  "generated_at": "2026-12-21T00:16:20.099065+00:00",
   "publisher_filter": "윌북 계열",
   "source": "google (serpapi, qdr:d)",
-  "book_count": 0,
-  "searches_used": 0,
-  "books": []
+  "book_count": 1,
+  "searches_used": 1,
+  "books": [
+    {
+      "title": "팔란티어의 제왕",
+      "author": "맥스 채프킨",
+      "publisher": "윌북(willbook)",
+      "brand": "윌북",
+      "items": [
+        {
+          "title": "Gallery X on X: \"AI의 힘이 커질수록 \"민주주의를 안 믿게 ...",
+          "link": "https://x.com/realgalleryx/status/2134649367806255151",
+          "source": "X · realgalleryx",
+          "published": "10시간 전",
+          "snippet": "최근 피터 틸을 다룬 맥스 채프킨의 책 《팔란티어의 제왕》 내용이 다시 회자되고 있습니다. 틸은 2009년 \"더 이상 자유와 민주주의가 양립한다고 믿지 않는다\"고 ..."
+        },
+        {
+          "title": "빅테크의 대부 피터틸의 세계관을 짚어봤습니다",
+          "link": "https://www.threads.com/@josubincuration/post/DhK8UJxIxqS/%EB%B9%85%ED%85%8C%ED%81%AC%EC%9D%98-%EB%8C%80%EB%B6%80-%ED%94%BC%ED%84%B0%ED%8B%B8%EC%9D%98-%EC%84%B8%EA%B3%84%EA%B4%80%EC%9D%84-%EC%A7%9A%EC%96%B4%EB%B4%A4%EC%8A%B5%EB%8B%88%EB%8B%A4httpsyoutubegh1j8magog0siwqbe-k1gl6bxkwgr/",
+          "source": "Threads · josubincuration",
+          "published": "11시간 전",
+          "snippet": "[팔란티어의 제왕] 현재 미국을 이해 하기위해 반드시 알아야 하는 한사람. 페이팔, 자기개발서 제로투원으로 유명한 피터 틸. 실리콘밸리와 미국정치 MAGA 영생 등등 ..."
+        },
+        {
+          "title": "이기는 데 중독됐던 사람의 고백",
+          "link": "https://brunch.co.kr/@c13d84474e5d4be/25",
+          "source": "브런치",
+          "published": "24시간 전",
+          "snippet": "머릿속에 휙 하고 스쳐 지나갔다. 바로 피터 틸의 전기 격이라고도. 부를 수 있는 <팔란티어의 제왕>. (책 홍보 아님). <팔란티어의 제왕>을 2회독 끝낸 현시점,."
+        },
+        {
+          "title": "아침 8시 30분은 10억 달러를 거절하기에 참으로 적절한 ...",
+          "link": "https://www.instagram.com/reel/DhKl0ZJPzEB/",
+          "source": "Instagram · nemo.style",
+          "published": "",
+          "snippet": "... 사람 중 하나가 됐다. 믿지 못한 투자자와, 거절한 창업자. #피터틸 #저커버그 #페이스북 #책스타그램 #팔란티어의제왕 @willbooks_pub\"."
+        },
+        {
+          "title": "감성공학 - 경영/경제 - 전자책",
+          "link": "https://ridibooks.com/books/3478036436?_rdt_sid=new_releases&_rdt_idx=146&_rdt_arg=general&srsltid=AY6E9605bn7vPhdKlFp_DfbgaWUbgDX6QCB7yHm2NX9GTnqUXx6eDoSA",
+          "source": "리디",
+          "published": "24시간 전",
+          "snippet": "경영일반 베스트더보기 · 팔란티어의 제왕 · 맥스 채프킨, 박세연. 0(0). 제로 투 원 · 블레이크 매스터스, 피터 틸, 이지연. 4.3(917)."
+        },
+        {
+          "title": "최태원의 질문 - 국내도서 - 교보문고",
+          "link": "https://product.kyobobook.co.kr/detail/S000222169933",
+          "source": "국내도서",
+          "published": "4시간 전",
+          "snippet": "팔란티어의 제왕. 국내도서. 팔란티어의 제왕. 맥스 채프킨. 박세연. 29,700원. Picks 에이전트에게 물어보세요!"
+        },
+        {
+          "title": "사회 정치",
+          "link": "https://m.yes24.com/category/display/001001022",
+          "source": "예스24",
+          "published": "4시간 전",
+          "snippet": "팔란티어의 제왕. 맥스 채프킨 저/박세연 역 윌북(willbook). 10% 29,700원. 리뷰 총점 8.7 회원리뷰(6). 상품명 이동. 7. 공부의 종말. 로랑 ..."
+        }
+      ],
+      "item_count": 7,
+      "time_range": "qdr:d"
+    }
+  ]
 }
