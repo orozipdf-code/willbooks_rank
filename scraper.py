@@ -202,7 +202,7 @@ def parse_aladin_html(html, now, offset=0):
         if img_tag:
             src = img_tag.get("src", "")
             # cover150 → cover500 으로 고해상도 업그레이드
-            img_url = src.replace("cover150", "cover500")
+            img_url = re.sub(r"/cover(?:sum|\d+)/", "/cover500/", src)   # 페이지마다 cover150·cover200 등 → cover500
             img_url = img_url.replace("http://", "https://")
         books.append({"수집시각": now, "순위": rank, "제목": title,
                        "저자": author, "출판사": publisher, "링크": link,
@@ -524,10 +524,50 @@ def save_history(all_books, now):
     # 3. 깨끗하게 중복이 제거된 데이터들만 다시 모아서 저장합니다.
     history = list(cleaned_dict.values())
     history = history[-30:]  # 최근 30개(30시간) 타임라인만 유지
+    history = compact_history(history)
 
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(history, f, ensure_ascii=False, indent=2)
-    print(f"  history.json 저장 (총 {len(history)}회)")
+        json.dump(history, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"  history.json 저장 (총 {len(history)}회, {path.stat().st_size // 1024}KB)")
+
+
+def compact_history(entries, date_key="수집시각", rows_of=lambda e: e.get("데이터", {})):
+    """홈페이지가 매번 받는 기록 파일을 가볍게 만든다.
+
+    - 줄마다 반복되던 수집시각(엔트리에 이미 있음)과 화면에서 안 쓰는 이전순위를 뺀다.
+    - 같은 책의 표지 주소·상품 링크는 가장 최근에 나온 곳에만 남긴다.
+      (홈페이지가 불러올 때 같은 책의 다른 시간대에 다시 채워 넣는다)
+    """
+    kept = {}
+    for entry in reversed(entries):              # 최신부터
+        for store, rows in rows_of(entry).items():
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                row.pop("수집시각", None)
+                row.pop("이전순위", None)
+                _drop_repeated_urls(kept, store, row)
+    return entries
+
+
+def _book_key(store, row):
+    return (store, row.get("제목", ""), row.get("저자", ""), row.get("출판사", ""))
+
+
+def _drop_repeated_urls(kept, store, row):
+    """같은 책(서점·제목·저자·출판사)의 링크·표지가 더 최근 것과 똑같을 때만 지운다.
+    홈페이지(hydrateEntries)는 같은 순서(최신 엔트리부터)로 처음 만난 값을 채운다."""
+    if "링크" not in row and "이미지URL" not in row:
+        return
+    key = _book_key(store, row)
+    urls = (row.get("링크", ""), row.get("이미지URL", ""))
+    if key not in kept:
+        kept[key] = urls
+    elif kept[key] == urls:
+        row.pop("링크", None)
+        row.pop("이미지URL", None)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -668,6 +708,12 @@ def collect_daily(now, force=False):
 
     if changed:
         data["생성시각"] = now
+        # 같은 책의 표지·링크는 가장 최근 날짜에만 남김 (홈페이지가 불러올 때 채움)
+        kept = {}
+        for s in STORES:
+            for d in sorted(daily[s], reverse=True):
+                for row in daily[s][d]:
+                    _drop_repeated_urls(kept, s, row)
         with open(DAILY_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
         print("  daily.json 저장 (" + ", ".join(f"{s} {len(daily[s])}일" for s in STORES) + ")")

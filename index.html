@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>실시간 베스트셀러</title>
   <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <!-- 그래프 도구: 화면 그리기를 막지 않게 defer, 파일이 바뀌면 실행되지 않게 integrity -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous"></script>
   <style>
     :root {
       --kyobo: #4DAC27; --aladin: #A2052C; --yes24: #020287; --total: #8e44ad;
@@ -278,7 +280,12 @@
 </div>
 
 <script>
-const RAW = "https://raw.githubusercontent.com/orozipdf-code/orozi-test/master/";
+// 데이터는 이 페이지와 같은 GitHub Pages 주소에서 받는다(압축·CDN, 다른 서버 연결·주소 이동 없음).
+// 수집이 30분마다라 5분 단위 값만 붙여서, 5분 안에 다시 열면 브라우저에 받아둔 걸 쓴다.
+const RAW = "./";
+// 새로고침 버튼을 누르면 FORCE 값으로 바꿔 무조건 새로 받는다.
+let FORCE = 0;
+const V = () => "?v=" + (FORCE || Math.floor(Date.now() / 300000));
 const CSV_FILES = { kyobo: "kyobo_bestseller.csv", aladin: "aladin_bestseller.csv", yes24: "yes24_bestseller.csv" };
 const STORE_COLORS = { kyobo: "#4DAC27", aladin: "#A2052C", yes24: "#020287", total: "#8e44ad" };
 const STORE_TINTS  = { kyobo: "#E8F5E1", aladin: "#FBE7EB", yes24: "#E5EAF7", total: "#F0E9F6" };
@@ -323,7 +330,10 @@ let currentCat = 'all';   // 'all'=종합, 그 외=분야키
 const CAT_STORES = ['aladin', 'yes24'];
 
 async function loadCategories() {
-  try { const res = await fetchWithRetry(RAW + CATEGORIES_FILE + '?t=' + Date.now()); categoriesData = await res.json(); }
+  try {
+    const res = await fetchWithRetry(RAW + CATEGORIES_FILE + V()); categoriesData = await res.json();
+    CAT_STORES.forEach(s => Object.values((categoriesData && categoriesData[s]) || {}).forEach(cleanRows));
+  }
   catch { categoriesData = null; }
 }
 // 현재 서점·분야에 실제 데이터가 있는지
@@ -333,7 +343,7 @@ function catHasData(store, key) {
 }
 
 async function loadIssues() {
-  try { const res = await fetchWithRetry(RAW + ISSUES_FILE + '?t=' + Date.now()); issuesData = await res.json(); }
+  try { const res = await fetchWithRetry(RAW + ISSUES_FILE + V()); issuesData = await res.json(); }
   catch { issuesData = { books: [] }; }
 }
 
@@ -372,7 +382,7 @@ function renderIssues() {
   wrap.innerHTML = `
     <div class="issue-meta">🕒 최근 1일 · 구글 검색 ${items.length}건${metaTime ? ` · ${metaTime} 갱신` : ''}</div>
     <div class="issue-list">${items.map(it => `
-      <a class="issue-card" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">
+      <a class="issue-card" href="${/^https?:\/\//i.test(it.link||'') ? esc(it.link) : '#'}" target="_blank" rel="noopener noreferrer">
         <div class="issue-title">${esc(it.title)}</div>
         ${it.snippet ? `<div class="issue-snippet">${esc(it.snippet)}</div>` : ''}
         <div class="issue-foot">${it.source ? `<span class="issue-source">${esc(it.source)}</span><span class="dot"></span>` : ''}<span class="issue-time">${esc(issueTimeAgo(it.published) || it.published || '')}</span></div>
@@ -496,6 +506,7 @@ function handleSearch(e) {
 async function handleRefresh(btn) {
   if (btn.classList.contains('spinning')) return;
   btn.classList.add('spinning');
+  FORCE = Date.now();
   await loadLatest();
 }
 
@@ -812,7 +823,7 @@ function renderBooks(books, container) {
         <div class="book-title">${book['제목']||''}</div>
         ${author ? `<div class="book-author">${author}</div>` : ''}
         ${subParts ? `<div class="book-sub">${subParts}</div>` : ''}
-        ${link ? `<div class="book-link"><a href="${link}" target="_blank" onclick="event.stopPropagation()">도서 링크</a></div>` : ''}
+        ${link ? `<div class="book-link"><a href="${link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">도서 링크</a></div>` : ''}
       </div>
       ${storeRanksHtml}
     </div>`;
@@ -904,6 +915,40 @@ function showHistoryDetail(index) {
   else { renderBooks(entry['데이터'][currentStore] || [], inner); }
 }
 
+
+/* ===== 서점 데이터 안전 처리 =====
+   책 제목·저자 등은 서점 사이트에서 긁어온 글자라, 화면에 넣기 전에
+   HTML로 해석될 수 있는 글자(< > " ' `)를 비슷하게 생긴 안전한 글자로 바꾸고,
+   링크·표지 주소는 http(s)만 허용한다. */
+const SAFE_CH = { '<': '〈', '>': '〉', '"': '”', "'": '’', '`': '‘' };
+const URL_KEYS = ['링크', '이미지URL'];
+function cleanRow(row) {
+  if (!row || typeof row !== 'object') return row;
+  for (const k of Object.keys(row)) {
+    const v = row[k];
+    if (typeof v !== 'string') continue;
+    row[k] = URL_KEYS.includes(k) ? (/^https?:\/\//i.test(v.trim()) ? v.trim().replace(/["'<>`\s]/g, encodeURIComponent) : '') : v.replace(/[<>"'`]/g, c => SAFE_CH[c]);
+  }
+  return row;
+}
+const cleanRows = rows => (Array.isArray(rows) ? rows.map(cleanRow) : []);
+
+/* 기록 파일은 같은 책의 표지·링크를 가장 최근 것과 같으면 생략하므로, 불러올 때 다시 채워 넣는다.
+   (scraper.py 의 _drop_repeated_urls 와 같은 순서: 최신 엔트리부터, 처음 만난 값) */
+function hydrateEntries(entries, getRows, timeOf) {
+  const meta = {}, keyOf = (s, r) => [s, r['제목'], r['저자'], r['출판사']].join('|');
+  [...entries].reverse().forEach(e => Object.entries(getRows(e) || {}).forEach(([s, rows]) => (rows || []).forEach(r => {
+    if (r && ('링크' in r || '이미지URL' in r)) { const k = keyOf(s, r); if (!(k in meta)) meta[k] = r; }
+  })));
+  entries.forEach(e => Object.entries(getRows(e) || {}).forEach(([s, rows]) => (rows || []).forEach(r => {
+    if (!r) return;
+    const m = !('링크' in r) && !('이미지URL' in r) && meta[keyOf(s, r)];
+    if (m) { r['링크'] = m['링크'] || ''; r['이미지URL'] = m['이미지URL'] || ''; }
+    if (timeOf && !r['수집시각']) r['수집시각'] = timeOf(e);
+  })));
+  return entries;
+}
+
 function parseCSV(text) {
   const lines = text.trim().split('\n'); if (lines.length < 2) return [];
   const headers = lines[0].replace(/^﻿/, '').split(',');
@@ -912,13 +957,13 @@ function parseCSV(text) {
     for (let c of line) { if (c === '"') inQ = !inQ; else if (c === ',' && !inQ) { values.push(cur.trim()); cur = ''; } else cur += c; }
     values.push(cur.trim()); const obj = {};
     headers.forEach((h, i) => obj[h.trim()] = (values[i]||'').replace(/\r/g,''));
-    return obj;
+    return cleanRow(obj);
   });
 }
 
 async function fetchWithRetry(url, retries = 3) {
   for (let i = 0; i < retries; i++) {
-    try { const res = await fetch(url, { cache: 'no-store' }); if (!res.ok) throw new Error('서버 응답 오류'); return res; }
+    try { const res = await fetch(url); if (!res.ok) throw new Error('서버 응답 오류'); return res; }
     catch (err) { if (i === retries - 1) throw err; await new Promise(r => setTimeout(r, 1000)); }
   }
 }
@@ -952,21 +997,25 @@ async function loadLatest() {
   try {
     if (currentStore === 'total') {
       const [kRes, aRes, yRes] = await Promise.all([
-        fetchWithRetry(RAW + CSV_FILES['kyobo'] + '?t=' + Date.now()),
-        fetchWithRetry(RAW + CSV_FILES['aladin'] + '?t=' + Date.now()),
-        fetchWithRetry(RAW + CSV_FILES['yes24'] + '?t=' + Date.now())
+        fetchWithRetry(RAW + CSV_FILES['kyobo'] + V()),
+        fetchWithRetry(RAW + CSV_FILES['aladin'] + V()),
+        fetchWithRetry(RAW + CSV_FILES['yes24'] + V())
       ]);
       const sorted = calculateTotal(parseCSV(await kRes.text()), parseCSV(await aRes.text()), parseCSV(await yRes.text()));
       renderBooks(sorted, container);
     } else {
-      const res = await fetchWithRetry(RAW + CSV_FILES[currentStore] + '?t=' + Date.now());
+      const res = await fetchWithRetry(RAW + CSV_FILES[currentStore] + V());
       renderBooks(parseCSV(await res.text()), container);
     }
   } catch { container.innerHTML = '<div class="error">데이터를 완벽하게 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>'; }
 }
 
 async function loadHistory() {
-  try { const res = await fetchWithRetry(RAW + 'history.json?t=' + Date.now()); historyData = await res.json(); }
+  try {
+    const res = await fetchWithRetry(RAW + 'history.json' + V());
+    historyData = hydrateEntries(await res.json(), e => e['데이터'], e => e['수집시각']);
+    historyData.forEach(e => Object.values(e['데이터'] || {}).forEach(cleanRows));
+  }
   catch { historyData = []; }
 }
 
@@ -995,7 +1044,15 @@ function buildDailyHistory(raw) {
   });
 }
 async function loadDaily() {
-  try { const res = await fetchWithRetry(RAW + 'daily.json?t=' + Date.now()); dailyRaw = await res.json(); }
+  try {
+    const res = await fetchWithRetry(RAW + 'daily.json' + V()); dailyRaw = await res.json();
+    const d = dailyRaw.daily || {};
+    // 날짜별 목록을 서점별로 묶어 표지·링크를 채운 뒤 안전 처리
+    const byDate = {};
+    Object.entries(d).forEach(([s, dates]) => Object.entries(dates || {}).forEach(([date, rows]) => { (byDate[date] = byDate[date] || {})[s] = rows; }));
+    hydrateEntries(Object.values(byDate), x => x, null);
+    Object.values(d).forEach(dates => Object.values(dates || {}).forEach(cleanRows));
+  }
   catch { dailyRaw = { daily: {} }; }
   dailyHistory = buildDailyHistory(dailyRaw);
 }
