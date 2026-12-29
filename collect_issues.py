@@ -46,6 +46,13 @@ PRIMARY_RANGE = "qdr:d"      # 1차 검색 기간 (qdr:d=1일, qdr:w=1주, qdr:m
 FALLBACK_RANGE = "qdr:w"     # 0건일 때 넓혀서 재검색할 기간
 TIME_FALLBACK = True         # 0건이면 FALLBACK_RANGE로 한 번 더 검색할지
 
+# 서점·쇼핑몰 상품 페이지는 '이슈'가 아니라서 뺍니다 (도메인 끝부분 일치)
+SHOP_DOMAINS = [
+    "yes24.com", "kyobobook.co.kr", "aladin.co.kr", "ridibooks.com", "interpark.com",
+    "coupang.com", "gsshop.com", "11st.co.kr", "gmarket.co.kr", "auction.co.kr",
+    "smartstore.naver.com", "shopping.naver.com", "millie.co.kr", "welaaa.com",
+]
+
 COL = {
     "title":     ["제목", "title", "책명", "도서명", "상품명"],
     "author":    ["저자", "author", "지은이"],
@@ -102,16 +109,30 @@ def read_will_books(path):
     return out
 
 
+def base_title(title):
+    """부제·괄호를 뗀 제목. 서점마다 '원소 원정대' / '원소 원정대: 118개 …'처럼
+    다르게 적은 같은 책을 한 권으로 보고, 검색도 짧은 제목으로 한 번만 합니다."""
+    t = re.sub(r"\(.*?\)|\[.*?\]", "", title)
+    t = re.split(r"\s*[:：]\s*|\s+-\s+", t)[0]
+    return t.strip() or title.strip()
+
+
 def merge(books):
     m = {}
     for b in books:
-        key = re.sub(r"\s+", "", b["title"]).lower()
+        short = base_title(b["title"])
+        key = re.sub(r"\s+", "", short).lower()
         if key not in m:
-            m[key] = {"title": b["title"], "author": b["author"],
+            m[key] = {"title": short, "author": b["author"],
                       "publisher": b["publisher"], "brand": b["brand"]}
         elif not m[key]["author"] and b["author"]:
             m[key]["author"] = b["author"]
     return list(m.values())
+
+
+def is_shop(link):
+    host = urllib.parse.urlparse(link).netloc.lower()
+    return any(host == d or host.endswith("." + d) for d in SHOP_DOMAINS)
 
 
 def serpapi_search(query, api_key, time_range="qdr:d"):
@@ -122,7 +143,7 @@ def serpapi_search(query, api_key, time_range="qdr:d"):
         "tbs": time_range,    # qdr:d=1일, qdr:w=1주, qdr:m=1달
         "hl": "ko",
         "gl": "kr",
-        "num": "10",
+        "num": "20",          # 서점 페이지를 빼고도 충분히 남도록 (검색 1회는 그대로)
         "api_key": api_key,
     }
     url = SERPAPI_ENDPOINT + "?" + urllib.parse.urlencode(params)
@@ -139,7 +160,7 @@ def to_items(organic, limit):
     for r in organic:
         title = (r.get("title") or "").strip()
         link = (r.get("link") or "").strip()
-        if not title or not link:
+        if not title or not link or is_shop(link):
             continue
         source = (r.get("source") or "").strip()
         if not source:
@@ -211,6 +232,11 @@ def main():
         b["time_range"] = used_range if items else PRIMARY_RANGE
         results.append(b)
         time.sleep(REQUEST_DELAY_SEC)
+
+    # 모든 책이 0건이면 검색 서비스 쪽 일시 문제일 가능성이 커서, 어제 결과를 그대로 둡니다.
+    if results and not any(r["item_count"] for r in results) and os.path.exists(OUTPUT):
+        print("[keep] 모든 검색이 0건 → 기존 issues.json 유지")
+        return
 
     payload = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),

@@ -321,6 +321,8 @@ let modalBookIsOurs = false;
 const ISSUES_FILE = 'issues.json';
 let issuesData = null;
 const normTitle = s => (s || '').replace(/\s+/g, '').toLowerCase();
+// 이슈 짝 맞추기용: 부제·괄호를 뗀 제목 (collect_issues.py 의 base_title 과 같은 규칙)
+const baseTitle = s => normTitle(((s || '').replace(/\(.*?\)|\[.*?\]/g, '').split(/\s*[:：]\s*|\s+-\s+/)[0]) || s);
 
 // 📚 분야별 데이터 (categories.json)
 const CATEGORIES_FILE = 'categories.json';
@@ -364,7 +366,7 @@ function renderIssues() {
       <div class="issue-more"><a href="${gLink}" target="_blank" rel="noopener">구글에서 최근 1일 직접 검색 →</a></div></div>`;
     return;
   }
-  const rec = (issuesData?.books || []).find(b => normTitle(b.title) === normTitle(modalBookTitle));
+  const rec = (issuesData?.books || []).find(b => baseTitle(b.title) === baseTitle(modalBookTitle));
   if (!rec) {
     wrap.innerHTML = `<div class="issue-empty">아직 수집된 이슈가 없어요.<br><small>GitHub Actions가 issues.json을 만들면 여기에 표시됩니다.</small>
       <div class="issue-more"><a href="${gLink}" target="_blank" rel="noopener">지금 구글에서 최근 1일 검색 →</a></div></div>`;
