@@ -17,7 +17,7 @@ jobs:
         run: |
           python - <<'PY'
           import time, csv, scraper as S
-          now = "probe"
+          now = "2026-12-31 20:30"
           for rnd in range(3):
               t = time.time(); res = S.scrape_all(now); dt = time.time() - t
               for s in S.STORES:

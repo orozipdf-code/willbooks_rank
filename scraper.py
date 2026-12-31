@@ -39,14 +39,13 @@ def _get_context():
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
         ))
-        # 순위 글자만 필요하니 이미지·글꼴·영상과 광고·통계 스크립트는 받지 않는다.
-        # (예스24는 이것들 때문에 페이지 '다 뜸'이 30초를 넘겨 수집이 자주 빠졌다.
-        #  표지 주소는 img 태그 속성에서 읽으니 이미지를 안 받아도 그대로 나온다.)
+        # 글꼴·영상과 광고·통계 스크립트는 받지 않는다(예스24가 이것들 때문에 자주 30초를 넘겼다).
+        # 이미지는 막지 않는다: 교보는 표지가 안 뜨면 기본 그림으로 바꿔 끼워서 표지 주소가 사라진다.
         _context.route("**/*", _block_heavy)
     return _context
 
 
-BLOCK_TYPES = {"image", "media", "font"}
+BLOCK_TYPES = {"media", "font"}
 BLOCK_HOSTS = (
     "google-analytics.com", "googletagmanager.com", "doubleclick.net", "googlesyndication.com",
     "googleadservices.com", "facebook.net", "connect.facebook", "criteo.", "wcs.naver.net",
@@ -80,12 +79,17 @@ def close_browser():
 
 
 def fetch_html(url, tries=2):
-    # 본문(HTML)만 오면 바로 진행 → 4초 기다려 순위 목록 스크립트가 그리게 함.
-    # 그래도 시간이 넘으면 한 번 더 시도.
+    # 본문(HTML)이 오면 진행하고, 나머지 파일은 최대 12초까지만 기다린 뒤 4초 더 두고 읽는다.
+    # (예전엔 광고까지 '다 뜰' 때까지 30초를 기다리다 예스24가 자주 실패했다)
+    # 그래도 본문이 안 오면 한 번 더 시도.
     for attempt in range(1, tries + 1):
         page = _get_context().new_page()
         try:
             page.goto(url, timeout=30000, wait_until="domcontentloaded")
+            try:
+                page.wait_for_load_state("load", timeout=12000)
+            except Exception:
+                pass
             page.wait_for_timeout(4000)
             return page.content()
         except Exception as e:
