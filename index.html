@@ -91,6 +91,11 @@
     .book-item:active { transform: scale(0.99); }
     .book-item.highlight { background: var(--will-tint); }
     .book-item.hidden { display: none !important; }
+    .period-head { margin: 14px 0 6px; font-size: 12px; font-weight: 700; color: var(--mut); }
+    .period-head.hidden { display: none; }
+    .book-item.period-only .rank-badge { background: var(--mut); }
+    .book-item.period-only .cover img { opacity: .75; }
+    .period-meta { font-size: 11.5px; color: var(--mut); }
     .cover { width: 72px; height: 102px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: var(--line); position: relative; box-shadow: 0 1px 5px rgba(0,0,0,0.14); }
     .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cover.skeleton::after { content: '준비중'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; color: var(--mut); }
@@ -479,11 +484,14 @@ function applyFilters() {
     let combinedText = '';
     targets.forEach(t => combinedText += t.textContent.toLowerCase() + ' ');
     const matchesPub = !filterOn || isOurs;
+    if (el.dataset.period === 'true' && !filterOn) { el.classList.add('hidden'); return; }
     const matchesSearch = combinedText.includes(searchQuery);
     const isHidden = !(matchesPub && matchesSearch);
     el.classList.toggle('hidden', isHidden);
     if (!isHidden) visibleCount++;
   });
+  const ph = document.getElementById('periodHead');
+  if (ph) ph.classList.toggle('hidden', !filterOn || !document.querySelector('.book-item.period-only:not(.hidden)'));
   const existingMsg = document.getElementById('empty-msg');
   if (visibleCount === 0) {
     if (!existingMsg) {
@@ -778,6 +786,48 @@ function closeTrendModal() {
 }
 
 /* ===== 순위 리스트 렌더 ===== */
+/* 📆 일간: 수집 기간 중 한 번이라도 100위 안에 들었지만 최신 목록엔 없는 윌북 책
+   ('윌북만'을 켰을 때만 목록 아래에 보임) */
+function periodOursExtras(books) {
+  if (mode !== 'daily') return [];
+  const stores = currentStore === 'total' ? ['kyobo', 'aladin', 'yes24'] : [currentStore];
+  const inList = new Set((books || []).map(b => stripSubtitle(b['제목']) + '|' + normPublisher(b['출판사'])));
+  const found = {};
+  dailyHistory.forEach(e => stores.forEach(s => (e['데이터']?.[s] || []).forEach(b => {
+    if (!isOurPublisher(b['출판사'] || '')) return;
+    const key = mergeKey(b);
+    if (inList.has(key)) return;
+    const rank = parseInt(b['순위']) || 999, date = e['수집시각'];
+    const f = found[key] = found[key] || { book: b, best: rank, bestStore: s, lastDate: date, lastRank: rank, lastStore: s, days: new Set(), stores: new Set() };
+    f.days.add(date); f.stores.add(s);
+    if (rank < f.best) { f.best = rank; f.bestStore = s; }
+    if (date >= f.lastDate) { f.lastDate = date; f.lastRank = rank; f.lastStore = s; f.book = { ...f.book, ...b }; }
+  })));
+  return Object.values(found).sort((a, b) => b.lastDate.localeCompare(a.lastDate) || a.best - b.best);
+}
+function periodOursHtml(books) {
+  const extras = periodOursExtras(books);
+  if (!extras.length) return '';
+  const md = d => d.slice(5).replace('-', '.');
+  const multi = currentStore === 'total';
+  const rows = extras.map(f => {
+    const b = f.book, publisher = b['출판사'] || '', author = b['저자'] || '', img = b['이미지URL'] || '';
+    const titleClean = (b['제목'] || '').replace(/"/g, '&quot;');
+    const ourPubName = OUR_PUBLISHERS.find(p => publisher.includes(p)) || '';
+    const at = (r, s) => `${multi ? STORE_NAMES[s] + ' ' : ''}${r}위`;
+    return `<div class="book-item highlight period-only" data-ours="true" data-period="true" data-title="${titleClean}" data-author="${author.replace(/"/g, '&quot;')}" data-publisher="${publisher.replace(/"/g, '&quot;')}" onclick="openTrendModal(this)" style="--will-tint:${PUB_TINTS[ourPubName] || ''}">
+      <div class="cover ${img ? '' : 'skeleton'}">${img ? `<img src="${img}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.classList.add('skeleton');this.style.display='none';" alt="${titleClean}">` : ''}<span class="rank-badge">밖</span></div>
+      <div class="book-info">
+        <div class="bi-top"><span class="our-badge" style="background:${PUB_COLORS[ourPubName] || ''}">${ourPubName}</span></div>
+        <div class="book-title">${b['제목'] || ''}</div>
+        ${author ? `<div class="book-author">${author}</div>` : ''}
+        <div class="period-meta">마지막 ${md(f.lastDate)} ${at(f.lastRank, f.lastStore)} · 최고 ${at(f.best, f.bestStore)} · ${f.days.size}일 진입</div>
+      </div>
+    </div>`;
+  }).join('');
+  return `<div class="period-head" id="periodHead">기간 중 100위 안에 들었던 윌북 책 · ${extras.length}권 (최신 일간 순위 밖)</div>${rows}`;
+}
+
 function renderBooks(books, container) {
   if (!books || books.length === 0) { container.innerHTML = '<div class="error">데이터가 없어요.</div>'; return; }
   const time = books[0]['수집시각'] || '';
@@ -849,7 +899,7 @@ function renderBooks(books, container) {
       <div class="search-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg><input type="text" class="search-input" id="searchInput" placeholder="${isTotal ? '통합차트 검색' : '제목·저자·출판사 검색'}" oninput="handleSearch(event)" value="${searchQuery}"></div>
       <button class="filter-btn ${filterOn ? 'active' : ''}" id="filterBtn" onclick="toggleFilter()">윌북만</button>
     </div>
-    <div class="books-list-view">${listHtml}</div>`;
+    <div class="books-list-view">${listHtml}${periodOursHtml(books)}</div>`;
 
   bindStoreTabs();
   applyFilters();
