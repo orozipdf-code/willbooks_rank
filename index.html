@@ -4,7 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>실시간 베스트셀러</title>
+  <meta name="description" content="교보·알라딘·예스24 실시간·일간 베스트셀러 순위와 윌북 도서 순위 추이">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="윌북 베스트셀러">
+  <meta property="og:title" content="실시간 베스트셀러">
+  <meta property="og:description" content="교보·알라딘·예스24 실시간·일간 순위를 한눈에, 윌북 도서 순위 추이까지">
+  <meta property="og:url" content="https://orozipdf-code.github.io/willbooks_rank/">
+  <meta property="og:image" content="https://orozipdf-code.github.io/willbooks_rank/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <!-- 그래프 도구: 화면 그리기를 막지 않게 defer, 파일이 바뀌면 실행되지 않게 integrity -->
@@ -74,6 +85,7 @@
     /* ===== 툴바 ===== */
     .toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
     .time-value { font-size: 12px; color: var(--mut); font-weight: 500; }
+    .stale-note { font-size: 12px; font-weight: 600; color: #B45309; background: #FEF3C7; border-radius: 8px; padding: 4px 9px; }
     .refresh-btn { background: none; border: none; font-size: 15px; cursor: pointer; color: var(--mut); padding: 2px; display: inline-flex; }
     .refresh-btn.spinning { animation: spin 0.8s linear infinite; pointer-events: none; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -134,7 +146,14 @@
     /* ===== 급상승/신규진입 하이라이트 ===== */
     .highlight-section { margin-bottom: 16px; }
     .hl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    @media (max-width: 560px) { .hl-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) {
+      .hl-grid { grid-template-columns: 1fr; }
+      .hl-box .hl-row:nth-of-type(n+4) { display: none; }   /* 휴대폰은 상위 3개만 */
+      .summary-grid { gap: 6px; margin-bottom: 12px; }
+      .sum-card { padding: 10px 11px; border-radius: 14px; }
+      .sum-value { font-size: 19px; }
+      .sum-label { font-size: 11px; margin-bottom: 2px; }
+    }
     .hl-box { background: var(--card); border-radius: 16px; padding: 14px 16px; }
     .hl-box-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
     .hl-box.up .hl-box-title { color: var(--up); }
@@ -628,12 +647,12 @@ function buildHighlights(books, isTotal) {
       <div class="hl-info"><div class="hl-title" title="${esc(b['제목'])}">${cut(b['제목'],24)}</div><div class="hl-sub">${cut(`${b['저자']||''} · ${b['출판사']||''}`,28)}</div></div>
       <span class="hl-badge ${badgeCls}">${badgeText}</span></div>`;
   const when = mode === 'daily' ? '전날 대비' : '이번 시간엔';
+  if (!risers.length && !newcomers.length) return '';   // 둘 다 비면 상자 없이 바로 목록
   const upRows = risers.length ? risers.map(x => rowHtml(x.book, `▲ ${x.delta}`, 'up')).join('') : `<div class="hl-empty">${when} 급상승 도서가 없어요</div>`;
   const newRows = newcomers.length ? newcomers.map(b => rowHtml(b, 'NEW', 'new')).join('') : `<div class="hl-empty">${when} 신규 진입 도서가 없어요</div>`;
-  return `<div class="highlight-section"><div class="hl-grid">
-    <div class="hl-box up"><div class="hl-box-title">🔥 ${mode === 'daily' ? '전날 대비 급상승' : '지금 급상승'} TOP 5</div>${upRows}</div>
-    <div class="hl-box new"><div class="hl-box-title">✨ 신규 진입</div>${newRows}</div>
-  </div></div>`;
+  const upBox = risers.length ? `<div class="hl-box up"><div class="hl-box-title">🔥 ${mode === 'daily' ? '전날 대비 급상승' : '지금 급상승'} TOP 5</div>${upRows}</div>` : '';
+  const newBox = newcomers.length ? `<div class="hl-box new"><div class="hl-box-title">✨ 신규 진입</div>${newRows}</div>` : '';
+  return `<div class="highlight-section"><div class="hl-grid"${upBox && newBox ? '' : ' style="grid-template-columns:1fr"'}>${upBox}${newBox}</div></div>`;
 }
 
 /* ===== 추이 시계열 ===== */
@@ -665,7 +684,7 @@ function renderTrendChart(title) {
     label: STORE_NAMES[store] || store, data: arr,
     borderColor: STORE_COLORS[store], backgroundColor: STORE_COLORS[store] + '18',
     borderWidth: 2.5, pointRadius: 3.5, pointHoverRadius: 6, pointBackgroundColor: '#fff',
-    pointBorderColor: STORE_COLORS[store], pointBorderWidth: 2, tension: 0.35, spanGaps: true,
+    pointBorderColor: STORE_COLORS[store], pointBorderWidth: 2, tension: 0.35, spanGaps: false,
     fill: false
   }));
   if (trendChart) { trendChart.destroy(); trendChart = null; }
@@ -828,6 +847,31 @@ function periodOursHtml(books) {
   return `<div class="period-head" id="periodHead">기간 중 100위 안에 들었던 윌북 책 · ${extras.length}권 (최신 일간 순위 밖)</div>${rows}`;
 }
 
+/* 마지막 수집이 오래됐으면 알림 (실시간 2시간, 일간은 전날 순위가 이틀 넘게 안 바뀌면) */
+function latestDailyDate() {
+  const stores = currentStore === 'total' ? ['kyobo', 'aladin', 'yes24'] : [currentStore];
+  const lasts = stores.map(st => Object.keys(dailyRaw?.daily?.[st] || {}).sort().at(-1)).filter(Boolean);
+  return lasts.sort()[0] || '';   // 통합은 가장 늦게 멈춘 서점 기준
+}
+function staleNoteHtml(time) {
+  if (mode === 'daily') time = latestDailyDate();
+  if (!time) return '';
+  const now = Date.now();
+  let hours;
+  if (mode === 'daily') {
+    const d = Date.parse(time.slice(0, 10) + 'T00:00:00+09:00');   // 순위의 날짜(전날)
+    hours = (now - d) / 36e5 - 24;                                 // 정상이면 오늘 아침에 어제 날짜가 들어옴
+    if (hours < 36) return '';
+  } else {
+    const t = Date.parse(time.trim().replace(' ', 'T').slice(0, 16) + ':00+09:00');
+    if (isNaN(t)) return '';
+    hours = (now - t) / 36e5;
+    if (hours < 2) return '';
+  }
+  const ago = hours >= 48 ? Math.floor(hours / 24) + '일' : Math.floor(hours) + '시간';
+  return `<span class="stale-note" title="수집이 멈췄거나 이 서점 수집이 계속 실패하고 있어요">⚠️ ${ago}째 갱신이 안 되고 있어요</span>`;
+}
+
 function renderBooks(books, container) {
   if (!books || books.length === 0) { container.innerHTML = '<div class="error">데이터가 없어요.</div>'; return; }
   const time = books[0]['수집시각'] || '';
@@ -892,7 +936,7 @@ function renderBooks(books, container) {
     ${dailyNoteHtml()}
     ${buildHighlights(books, isTotal)}
     <div class="toolbar">
-      <span class="time-value">📅 ${toOnTheHour(time)} 기준</span>
+      <span class="time-value">📅 ${toOnTheHour(time)} 기준</span>${staleNoteHtml(time)}
       <button class="refresh-btn" onclick="handleRefresh(this)" title="새로고침"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
     </div>
     <div class="toolbar">

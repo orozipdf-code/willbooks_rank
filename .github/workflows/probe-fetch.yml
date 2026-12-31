@@ -1,0 +1,30 @@
+name: probe-fetch
+on:
+  push:
+    branches: [probe-fetch]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          pip install -q playwright beautifulsoup4
+          echo "PW_CHANNEL=chrome" >> "$GITHUB_ENV"
+      - name: probe
+        run: |
+          python - <<'PY'
+          import time, csv, scraper as S
+          now = "probe"
+          for rnd in range(3):
+              t = time.time(); res = S.scrape_all(now); dt = time.time() - t
+              for s in S.STORES:
+                  rows = res.get(s, [])
+                  old = list(csv.DictReader(open(f"{s}_bestseller.csv", encoding="utf-8-sig")))
+                  print(f"round{rnd} {s}: {len(rows)}권, 표지 {sum(1 for r in rows if r.get('이미지URL'))}, 링크 {sum(1 for r in rows if r.get('링크'))} | 기존 CSV 표지 {sum(1 for r in old if r.get('이미지URL'))} | 1위 {rows[0]['제목'][:15] if rows else '-'} | 예시표지 {rows[1]['이미지URL'][:70] if len(rows)>1 else ''}")
+              print(f"round{rnd} 소요 {dt:.1f}s")
+          t = time.time(); c = S.scrape_categories(now); print("categories", {k: {kk: len(vv) for kk, vv in v.items()} for k, v in c.items()} if isinstance(c, dict) else type(c), f"{time.time()-t:.1f}s")
+          S.close_browser()
+          PY

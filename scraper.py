@@ -39,7 +39,33 @@ def _get_context():
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
         ))
+        # 순위 글자만 필요하니 이미지·글꼴·영상과 광고·통계 스크립트는 받지 않는다.
+        # (예스24는 이것들 때문에 페이지 '다 뜸'이 30초를 넘겨 수집이 자주 빠졌다.
+        #  표지 주소는 img 태그 속성에서 읽으니 이미지를 안 받아도 그대로 나온다.)
+        _context.route("**/*", _block_heavy)
     return _context
+
+
+BLOCK_TYPES = {"image", "media", "font"}
+BLOCK_HOSTS = (
+    "google-analytics.com", "googletagmanager.com", "doubleclick.net", "googlesyndication.com",
+    "googleadservices.com", "facebook.net", "connect.facebook", "criteo.", "wcs.naver.net",
+    "mobon.net", "adnxs.com", "taboola.com", "dable.io", "hotjar.com", "clarity.ms",
+)
+
+
+def _block_heavy(route):
+    req = route.request
+    if req.resource_type in BLOCK_TYPES or any(h in req.url for h in BLOCK_HOSTS):
+        return route.abort()
+    return route.continue_()
+
+
+def warn(msg):
+    """실패를 로그에 남기고, GitHub 실행 화면에도 노란 경고로 띄운다."""
+    print(f"  {msg}")
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::warning::{msg}")
 
 
 def close_browser():
@@ -53,14 +79,21 @@ def close_browser():
         _pw = _browser = _context = None
 
 
-def fetch_html(url):
-    page = _get_context().new_page()
-    try:
-        page.goto(url, timeout=30000)
-        page.wait_for_timeout(4000)
-        return page.content()
-    finally:
-        page.close()
+def fetch_html(url, tries=2):
+    # 본문(HTML)만 오면 바로 진행 → 4초 기다려 순위 목록 스크립트가 그리게 함.
+    # 그래도 시간이 넘으면 한 번 더 시도.
+    for attempt in range(1, tries + 1):
+        page = _get_context().new_page()
+        try:
+            page.goto(url, timeout=30000, wait_until="domcontentloaded")
+            page.wait_for_timeout(4000)
+            return page.content()
+        except Exception as e:
+            if attempt == tries:
+                raise
+            print(f"  다시 시도({attempt}/{tries - 1}): {url[:70]} — {str(e)[:60]}")
+        finally:
+            page.close()
 
 
 def parse_kyobo(html, now):
@@ -317,7 +350,7 @@ def scrape_all(now):
         results["kyobo"] = scrape_kyobo(now)
         print(f"  교보문고 최종 {len(results['kyobo'])}권")
     except Exception as e:
-        print(f"  교보문고 실패: {e}")
+        warn(f"교보문고 실패: {e}")
         results["kyobo"] = []
 
     print("알라딘 수집 중...")
@@ -325,7 +358,7 @@ def scrape_all(now):
         results["aladin"] = scrape_aladin(now)
         print(f"  알라딘 {len(results['aladin'])}권")
     except Exception as e:
-        print(f"  알라딘 실패: {e}")
+        warn(f"알라딘 실패: {e}")
         results["aladin"] = []
 
     print("예스24 수집 중...")
@@ -334,7 +367,7 @@ def scrape_all(now):
         results["yes24"] = parse_yes24(html, now)
         print(f"  예스24 {len(results['yes24'])}권")
     except Exception as e:
-        print(f"  예스24 실패: {e}")
+        warn(f"예스24 실패: {e}")
         results["yes24"] = []
 
     return results
@@ -464,7 +497,7 @@ def scrape_categories(now):
             result["yes24"][key] = books
             print(f"  예스24 {CATEGORY_NAMES[key]}: {len(books)}권")
         except Exception as e:
-            print(f"  예스24 {CATEGORY_NAMES[key]} 실패: {e}")
+            warn(f"예스24 {CATEGORY_NAMES[key]} 실패: {e}")
             result["yes24"][key] = []
         time.sleep(1)
 
@@ -478,7 +511,7 @@ def scrape_categories(now):
             result["aladin"][key] = books
             print(f"  알라딘 {CATEGORY_NAMES[key]}: {len(books)}권")
         except Exception as e:
-            print(f"  알라딘 {CATEGORY_NAMES[key]} 실패: {e}")
+            warn(f"알라딘 {CATEGORY_NAMES[key]} 실패: {e}")
             result["aladin"][key] = []
         time.sleep(1)
 
@@ -677,7 +710,7 @@ def collect_daily(now, force=False):
             else:
                 print(f"  교보 일간: 페이지 날짜 {label} (어제 {yesterday} 아님) → 다음 수집 때 다시")
         except Exception as e:
-            print(f"  교보 일간 실패: {e}")
+            warn(f"교보 일간 실패: {e}")
 
     if yesterday not in daily["aladin"]:
         try:
@@ -686,7 +719,7 @@ def collect_daily(now, force=False):
                 daily["aladin"][yesterday] = _slim(books); changed = True
                 print(f"  알라딘 일간 {yesterday}: {len(books)}권")
         except Exception as e:
-            print(f"  알라딘 일간 실패: {e}")
+            warn(f"알라딘 일간 실패: {e}")
 
     # 예스24: 어제부터 거꾸로, 비어 있는 날짜를 한 번에 몇 일씩 채운다
     missing = [(cur - timedelta(days=k)).strftime("%Y-%m-%d") for k in range(1, DAILY_KEEP_DAYS)]
@@ -698,7 +731,7 @@ def collect_daily(now, force=False):
                 daily["yes24"][d] = _slim(books); changed = True
                 print(f"  예스24 일간 {d}: {len(books)}권")
         except Exception as e:
-            print(f"  예스24 일간 {d} 실패: {e}")
+            warn(f"예스24 일간 {d} 실패: {e}")
 
     cutoff = (cur - timedelta(days=DAILY_KEEP_DAYS)).strftime("%Y-%m-%d")
     for s in STORES:
@@ -758,14 +791,14 @@ def collect_once(is_scheduled=True):
                                     f"알라딘 {CATEGORY_NAMES.get(key, key)}")
         save_categories(cat_data, now)
     except Exception as e:
-        print(f"  분야별 수집 실패: {e}")
+        warn(f"분야별 수집 실패: {e}")
 
     # 📆 일간 베스트 (하루 한 번)
     print("일간 베스트 확인 중...")
     try:
         collect_daily(now)
     except Exception as e:
-        print(f"  일간 베스트 실패: {e}")
+        warn(f"일간 베스트 실패: {e}")
 
 
 def main():
