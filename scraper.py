@@ -621,6 +621,60 @@ DAILY_TOP_N = 100
 YES24_BACKFILL_PER_RUN = 6   # 예스24 지난 날짜를 한 번에 몇 일씩 채울지(실행 시간 제한 때문)
 
 
+# ───────── 윌북 계열 일간 순위 1년 보관 (연말 정리용) ─────────
+ARCHIVE_FILE = "willbook_archive.csv"
+ARCHIVE_KEEP_DAYS = 400          # 1년 + 여유(연말 정리를 1월에 해도 전년 1월분이 남도록)
+ARCHIVE_COLS = ["날짜", "서점", "순위", "제목", "저자", "출판사", "링크", "이미지URL"]
+OUR_PUBLISHERS = ("윌북주니어", "윌북아트", "윌북")
+STORE_LABEL = {"kyobo": "교보문고", "aladin": "알라딘", "yes24": "예스24"}
+STORE_KEY = {v: k for k, v in STORE_LABEL.items()}
+
+
+def is_our_publisher(p):
+    return any(name in (p or "") for name in OUR_PUBLISHERS)
+
+
+def update_willbook_archive(daily, today):
+    """일간 순위에 든 윌북 계열 책을 willbook_archive.csv 에 날짜·서점별로 쌓는다.
+    daily.json 은 31일만 남기지만, 이 파일은 400일을 남긴다. 엑셀에서 바로 열린다."""
+    rows = {}
+    if os.path.exists(ARCHIVE_FILE):
+        with open(ARCHIVE_FILE, encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                rows[(r["날짜"], r["서점"], r["제목"])] = r
+    # 일간 파일은 같은 책의 링크·표지를 한 번만 적어 두므로, 같은 책의 값으로 채운다
+    meta = {}
+    for r in rows.values():
+        if r.get("링크"):
+            meta.setdefault((STORE_KEY.get(r["서점"], ""), r["제목"]), (r["링크"], r.get("이미지URL", "")))
+    for s in STORES:
+        for d in sorted(daily.get(s, {}), reverse=True):
+            for b in daily[s][d]:
+                if "링크" in b and b.get("링크"):
+                    meta[(s, b["제목"])] = (b["링크"], b.get("이미지URL", ""))
+    added = 0
+    for s in STORES:
+        for d, books in daily.get(s, {}).items():
+            for b in books:
+                if not is_our_publisher(b.get("출판사")):
+                    continue
+                key = (d, STORE_LABEL[s], b["제목"])
+                link, img = (b.get("링크"), b.get("이미지URL")) if b.get("링크") else meta.get((s, b["제목"]), ("", ""))
+                if key not in rows:
+                    added += 1
+                rows[key] = {"날짜": d, "서점": STORE_LABEL[s], "순위": b.get("순위", ""), "제목": b["제목"],
+                             "저자": b.get("저자", ""), "출판사": b.get("출판사", ""), "링크": link or "", "이미지URL": img or ""}
+    cutoff = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=ARCHIVE_KEEP_DAYS)).strftime("%Y-%m-%d")
+    out = [r for r in rows.values() if r["날짜"] >= cutoff]
+    out.sort(key=lambda r: (r["날짜"], r["서점"], int(r["순위"] or 999)), reverse=False)
+    out.sort(key=lambda r: r["날짜"], reverse=True)   # 최신 날짜가 위로
+    with open(ARCHIVE_FILE, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=ARCHIVE_COLS)
+        w.writeheader()
+        w.writerows(out)
+    print(f"  {ARCHIVE_FILE} 저장 (새로 {added}줄, 전체 {len(out)}줄)")
+
+
 def _slim(books):
     """일간 파일 크기를 줄이려고 화면에 필요한 값만 남긴다."""
     keep = ("순위", "제목", "저자", "출판사", "링크", "이미지URL")
@@ -745,6 +799,10 @@ def collect_daily(now, force=False):
 
     if changed:
         data["생성시각"] = now
+        try:
+            update_willbook_archive(daily, now[:10])
+        except Exception as e:
+            warn(f"윌북 1년 보관 파일 저장 실패: {e}")
         # 같은 책의 표지·링크는 가장 최근 날짜에만 남김 (홈페이지가 불러올 때 채움)
         kept = {}
         for s in STORES:

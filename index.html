@@ -47,6 +47,7 @@
     .mode-switch { display: inline-flex; background: var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
     .mode-switch button { border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--mut); padding: 6px 13px; border-radius: 999px; cursor: pointer; transition: all 0.15s; letter-spacing: -0.02em; }
     .mode-switch button.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.10); }
+    .daily-note a { color: var(--ink); font-weight: 600; }
     .daily-note { font-size: 12px; color: var(--mut); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; line-height: 1.55; }
     .daily-note b { color: var(--sub); font-weight: 600; }
 
@@ -1156,7 +1157,7 @@ function dailyNoteHtml() {
   if (mode !== 'daily') return '';
   const d = (dailyRaw && dailyRaw.daily) || {};
   const days = ['kyobo', 'aladin', 'yes24'].map(s => `${STORE_NAMES[s]} <b>${Object.keys(d[s] || {}).length}일</b>`).join(' · ');
-  return `<div class="daily-note">서점이 발표한 <b>전날 판매 기준</b> 일간 순위예요. 책을 누르면 최근 30일 추이를 볼 수 있어요.<br>모인 기간: ${days}</div>`;
+  return `<div class="daily-note">서점이 발표한 <b>전날 판매 기준</b> 일간 순위예요. 책을 누르면 최근 30일 추이를 볼 수 있어요.<br>모인 기간: ${days}<br>윌북 계열 책은 1년치를 따로 모아요: <a href="willbook_archive.csv" download>윌북 일간 순위 기록 받기 (엑셀용 CSV)</a></div>`;
 }
 function updateModeUI() {
   const daily = mode === 'daily';
